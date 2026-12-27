@@ -13,6 +13,31 @@ Dự án Supabase: **Viegrand** (`jsntzeyrnhwiflydcmfd`, Tokyo). Cập nhật 27
 5. App chỉ giữ khoá publishable. Khoá `service_role` bỏ qua RLS, chỉ nằm trên máy chủ.
 6. Chạy lên cơ sở dữ liệu thật phải được người phụ trách đồng ý. Sau khi chạy, xem Supabase → Advisors.
 
+## Sơ đồ các bảng chính
+
+```mermaid
+erDiagram
+  profiles ||--o{ bp_readings : "đo"
+  profiles ||--o| health_profile : "có"
+  bp_readings ||--o{ health_assessments : "được đánh giá"
+  ocr_records ||--o{ bp_readings : "đọc từ ảnh"
+  profiles ||--o{ med_plans : "có đơn"
+  med_plans ||--o{ med_slots : "gồm cữ"
+  med_slots ||--o{ med_items : "gồm thuốc"
+  med_plans ||--o{ med_prn : "thuốc khi cần"
+  med_slots ||--o{ dose_events : "sinh từng lần uống"
+  profiles ||--o{ family_links : "người cao tuổi / người thân"
+  profiles ||--o{ sos_events : "báo SOS"
+  profiles ||--o| emergency_cards : "thẻ y tế"
+  rooms ||--o{ room_members : "có"
+  rooms ||--o{ messages : "chứa"
+  profiles ||--o{ room_members : "tham gia"
+```
+
+Phần lớn khoá ngoại trỏ thẳng vào `auth.users`, cùng `id` với `profiles`; sơ đồ vẽ qua `profiles` cho dễ đọc.
+
+**Tra từng cột, kiểu dữ liệu, ràng buộc, chỉ mục và chính sách RLS: [DATABASE_COT.md](DATABASE_COT.md)** (tạo tự động từ cơ sở dữ liệu thật).
+
 ## Bảng
 
 Ký hiệu: `?` = cho phép null, 🔒 = app không truy cập trực tiếp.
@@ -38,6 +63,7 @@ Ký hiệu: `?` = cho phép null, 🔒 = app không truy cập trực tiếp.
 |---|---|---|
 | `bp_readings` | `systolic`, `diastolic`, `pulse?`, `measured_at`, `source`, `category` | `category` tự tính theo AHA 2017. `recorded_by` = người thân ghi hộ (null = chính chủ) |
 | ↳ phiên đo chuẩn | `session_id?`, `reading_no?`, `context?`, `rested_seconds?`, `protocol_ok?`, `symptoms?` | `protocol_ok` null = số cũ, không rõ có đủ chuẩn |
+| `bp_sessions_v` (view) | `session_id`, `readings`, `avg_systolic`, `avg_diastolic`, `category_avg` | Trung bình mỗi phiên đo; theo quyền của `bp_readings` |
 | `ocr_records` | `title?`, `raw_text?`, `values?` (`[{label,value,unit}]`), `image_path?` | Ảnh và số đã đọc |
 | `health_profile` | `birth_year`, `sex`, các cờ bệnh nền, `height_cm?`, `weight_kg?`, `research_consent?` | Mỗi người một dòng |
 | `health_assessments` | `reading_id?`, `level`, `stroke_p`, `heart_p`, `details` | Máy chủ ghi, app chỉ đọc |
@@ -124,14 +150,21 @@ Tất cả cần đăng nhập, trừ `is_username_available`.
 
 Chỉ máy chủ hoặc cron gọi: `admin_stats`, `admin_voice_stats`, `admin_health_trial`, `consume_rate`, `consume_tts`, `has_live_plan`, `demo_alert_fire`, `demo_alert_set_image`, `demo_alert_status`, `demo_vitals_put`, `gen_doses`, `maintain_doses`, `meds_escalate`, `sos_escalate`, `family_daily`, `notice_once`, `notify_push`.
 
-## Trigger đáng chú ý
+## Trigger và hàm nền
 
-| Bảng | Việc |
-|---|---|
-| `auth.users` | Tạo `profiles`, đồng bộ vai trò |
-| `messages`, `bp_readings`, `family_links`, `app_versions` | Gửi thông báo đẩy |
-| `events`, `messages` | Giới hạn tần suất, giới hạn ảnh |
-| `admin_audit` | Chặn sửa và xoá |
+| Bảng | Hàm | Việc |
+|---|---|---|
+| `auth.users` | `handle_new_user`, `sync_profile_role` | Tạo `profiles` khi đăng ký; chép vai trò sang `profiles` |
+| `messages` | `trg_push_message`, `messages_image_limit` | Gửi thông báo; tối đa 30 ảnh mỗi người trong 24 giờ |
+| `bp_readings` | `trg_push_bp` | Báo người thân khi số đo từ 180/120 |
+| `family_links` | `trg_push_link` | Báo khi liên kết hoặc gỡ |
+| `app_versions` | `trg_push_update` | Báo có bản app mới |
+| `events` | `events_rate_limit` | Tối đa 120 sự kiện mỗi người mỗi phút |
+| `media_daily` | `media_daily_prune` | Xoá dòng quá 60 ngày của người đó khi ghi mới |
+| `profile_phones` | `profile_phones_touch` | Cập nhật `updated_at` |
+| `admin_audit` | `admin_audit_immutable` | Chặn sửa và xoá |
+
+`bp_category(sys, dia)` là hàm tính mức huyết áp, dùng cho cột `category` và view `bp_sessions_v`.
 
 ## Việc tự chạy (pg_cron)
 

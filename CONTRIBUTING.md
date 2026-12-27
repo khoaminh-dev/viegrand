@@ -34,7 +34,7 @@ Sửa trong **cùng** pull request.
 | Màn hình, nút, luồng thao tác | [docs/APP_MAP.md](docs/APP_MAP.md): Vy điều khiển app dựa trên bản đồ này. Nút mới cần `Semantics` và, nếu Vy bấm được, đăng ký `VyControl` |
 | Trạng thái một tính năng | [docs/FEATURES.md](docs/FEATURES.md) |
 | Đường dẫn API, trường gửi/nhận, giới hạn | [docs/API.md](docs/API.md) |
-| Bảng, cột, hàm, quyền | Migration mới + [docs/DATABASE.md](docs/DATABASE.md) |
+| Bảng, cột, hàm, quyền | Migration mới + [docs/DATABASE.md](docs/DATABASE.md); chạy `python scripts/make_db_doc.py` để cập nhật bảng tra cột |
 | Biến môi trường | `.env.example` + [docs/SERVERS.md](docs/SERVERS.md) |
 | Cách phát hành | [docs/RELEASE.md](docs/RELEASE.md) |
 

@@ -13,6 +13,7 @@ Thấy sai thì sửa ngay. Đổi mã thì sửa kèm, theo bảng trong [CONTR
 | [APP_MAP.md](APP_MAP.md) | Có những màn nào, nút nào, Vy làm được gì; nhật ký đổi giao diện |
 | [API.md](API.md) | Máy chủ có đường dẫn nào, bộ não của Vy, thêm lệnh mới |
 | [DATABASE.md](DATABASE.md) | Bảng, quyền, hàm, việc tự chạy |
+| [DATABASE_COT.md](DATABASE_COT.md) | Từng cột, ràng buộc, chính sách của mọi bảng (tạo tự động) |
 | [SERVERS.md](SERVERS.md) | Dùng dịch vụ nào, biến môi trường, xem lỗi ở đâu |
 | [RELEASE.md](RELEASE.md) | Phát hành bản Android |
 | [FEATURES.md](FEATURES.md) | Tính năng nào xong, chưa xong, chưa thử |

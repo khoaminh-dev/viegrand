@@ -1,6 +1,6 @@
 # Danh sách tính năng
 
-Cập nhật: 27/11/2026, theo nhánh `feat/bp-aha-protocol` (app 1.0.52+53).
+Cập nhật: 27/12/2026, bản 1.0.60 (build 61).
 Trạng thái: ✅ xong · 🧪 xong, **chưa thử máy thật** · 🚧 đang làm · ⬜ chưa làm · ➖ tạm bỏ
 
 Chi tiết từng màn hình, hành động và ý định của Vy: [APP_MAP.md](APP_MAP.md).
@@ -37,6 +37,7 @@ Chi tiết từng màn hình, hành động và ý định của Vy: [APP_MAP.md
 | Nhắc đo huyết áp chủ động (thông báo trên máy, bỏ qua nếu đã đo, giờ yên tĩnh) | ✅ |
 | Hồ sơ sức khoẻ (2 màn) + đánh giá nguy cơ đột quỵ và tim mạch 10 năm tự chạy sau mỗi lần đo | ✅ (mốc chia mức còn tạm thời) |
 | Đồng ý tham gia nghiên cứu, hỏi Vy về sức khoẻ có lưu lịch sử (xoá sau 90 ngày) | ✅ |
+| Chế độ trình diễn: tài khoản được bật ở máy chủ thì chụp xong ra ngay số đặt sẵn | ✅ (chỉ để demo) |
 | OCR tổng quát (hoá đơn, bảng biểu), lịch sử OCR | ✅ |
 | Nhập huyết áp tay, xuất báo cáo | ⬜ |
 
@@ -70,7 +71,7 @@ Chi tiết từng màn hình, hành động và ý định của Vy: [APP_MAP.md
 | Nhắc việc bằng giọng (lưu trên máy), cỡ chữ bằng giọng, hỏi giờ/thứ, tâm sự | 🧪 |
 | Hiểu cách nói miền Nam ("coi", "nghen", "bữa nay"…), cuộn danh sách bằng giọng (mới ở màn Giải trí) | 🧪 |
 | Vy cho người thân: "mẹ uống thuốc chưa", "huyết áp của mẹ" | 🧪 |
-| Vy Live (giọng thời gian thực, theo gói) | 🚧 (spike, xem `PREMIUM_LIVE_DESIGN.md`) |
+| Vy Live (giọng thời gian thực, theo gói) | 🚧 (spike, xem [thiết kế](thiet_ke/PREMIUM_LIVE_DESIGN.md)) |
 | Kiểm danh mục câu qua LLM thật (`api/_tests/llm_catalog.ts`) | ⬜ cần khoá Groq của chủ dự án |
 
 ## 7. Giải trí
@@ -98,5 +99,5 @@ Chi tiết từng màn hình, hành động và ý định của Vy: [APP_MAP.md
 | `/api/*` trên Vercel (LLM, STT, TTS, OCR, YouTube, nguy cơ, Vy, cảnh báo) + router xoay vòng key | ✅ |
 | Web admin `/admin`: KPI, biểu đồ theo ngày, người dùng, nhật ký, khoá API (mã hoá), gói Vy Live, thống kê huyết áp | ✅ |
 | Chuẩn bị cho ~500 người dùng (index, thống kê trong SQL, giới hạn tần suất dùng chung) | ✅ |
-| CI (flutter analyze + test) | ✅ (chưa chạy trên GitHub) |
+| CI trên GitHub (app: analyze + test; máy chủ: kiểu + test) | ✅ |
 | SMTP riêng khi bật xác nhận email | ⬜ |

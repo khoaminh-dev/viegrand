@@ -1,135 +1,211 @@
-# Database (Supabase / Postgres)
+# Cơ sở dữ liệu (Supabase / Postgres)
 
-Project: **Viegrand** (`jsntzeyrnhwiflydcmfd`, region ap-northeast-1).
-Cập nhật: 27/11/2026 (migration 0001–0038; trên Supabase thật đã có đến 0038, **trừ 0036**). Bảng `supabase_migrations` của Supabase chỉ ghi các bản chạy qua công cụ migration; nhiều bản chạy bằng SQL editor nên không hiện ở đó, hãy kiểm tra bằng cách xem bảng/cột có tồn tại.
+Dự án Supabase: **Viegrand** (`jsntzeyrnhwiflydcmfd`, Tokyo). Cập nhật 27/12/2026, đối chiếu trực tiếp với cơ sở dữ liệu thật: **47 bảng, migration 0001–0040 đều đã có đủ**.
 
-## Sơ đồ bảng (schema `public`)
+> Bảng lịch sử migration của Supabase không đầy đủ, vì nhiều bản chạy bằng SQL editor. Muốn biết một bản đã chạy chưa thì xem bảng hoặc cột của nó có tồn tại không.
 
-| Bảng | Nội dung | Ghi chú |
+## Nguyên tắc
+
+1. Thay đổi = tệp mới trong `supabase/migrations/`, số kế tiếp là **0041**. Không sửa tệp đã chạy. (Số 0013 và 0014 mỗi số có hai tệp, do lịch sử để lại.)
+2. **Mọi bảng bật RLS.** App nối thẳng vào cơ sở dữ liệu nên đây là lớp bảo vệ chính, không phải lớp phụ.
+3. Bảng không có chính sách nào = app không đọc ghi được, chỉ máy chủ (service role) và hàm SQL. Hiện có 16 bảng như vậy, đánh dấu 🔒 bên dưới.
+4. Việc nhiều bước hoặc cần kiểm tra quyền phức tạp thì viết thành hàm `security definer`, đặt `search_path`, thu hồi quyền của `public` và `anon`, rồi cấp cho `authenticated`.
+5. App chỉ giữ khoá publishable. Khoá `service_role` bỏ qua RLS, chỉ nằm trên máy chủ.
+6. Chạy lên cơ sở dữ liệu thật phải được người phụ trách đồng ý. Sau khi chạy, xem Supabase → Advisors.
+
+## Bảng
+
+Ký hiệu: `?` = cho phép null, 🔒 = app không truy cập trực tiếp.
+
+### Tài khoản
+
+| Bảng | Cột chính | Ghi chú |
 |---|---|---|
-| `profiles` | 1-1 với `auth.users`: `username` (duy nhất, null với tài khoản Google chưa hoàn tất hồ sơ), `display_name`, `avatar_url`, `last_seen_at` | Trigger `on_auth_user_created` tự tạo |
-| `rooms` | `name`, `type` (`group` / `direct`), `direct_key` (duy nhất, chỉ phòng 1-1), `created_by` | Tên 1-50 ký tự |
-| `room_members` | (`room_id`, `user_id`) | Bật realtime |
-| `messages` | `room_id`, `user_id`, `content` (1-2000 ký tự), `created_at` | Bật realtime, index (`room_id`, `created_at`) |
-| `ocr_records` | `title`, `raw_text`, `values` (jsonb: danh sách `{label, value, unit}`), `image_path` | Index (`user_id`, `created_at`) |
+| `profiles` | `id`, `username?`, `display_name?`, `avatar_url?`, `last_seen_at?`, `timezone`, `role?` | 1-1 với `auth.users`, trigger tự tạo. `username` null = đăng nhập Google chưa hoàn tất. `role`: `elder` / `family`, null = chưa chọn |
+| `profile_phones` | `user_id`, `phone` | Để riêng vì `profiles` nhiều người đọc được, số điện thoại thì không |
 
-Storage:
-- `avatars`: công khai để đọc, mỗi người chỉ ghi vào thư mục mang user id của mình.
-- `ocr-images`: riêng tư, mỗi người chỉ đọc/ghi/xoá thư mục của mình (xem ảnh qua signed URL).
+### Trò chuyện
 
-## Hàm (RPC)
-
-| Hàm | Quyền | Việc |
+| Bảng | Cột chính | Ghi chú |
 |---|---|---|
-| `is_username_available(text)` | anon, authenticated | Kiểm tra username còn trống (form đăng ký) |
-| `create_or_get_direct_room(text)` | authenticated | Mở/tạo chat 1-1 với một `@username` |
-| `add_member_by_username(uuid, text)` | authenticated | Thành viên phòng nhóm mời người khác |
-| `my_rooms()` | authenticated | Phòng của tôi + thông tin người kia (chat 1-1); chạy dưới quyền người gọi |
-| `is_room_member(uuid)` | authenticated | Dùng trong chính sách RLS |
-| `handle_new_user()` | không ai | Trigger tạo profile |
+| `rooms` | `name`, `type` (`group`/`direct`), `direct_key?`, `created_by` | Phòng 1-1 chỉ tạo qua hàm; `direct_key` chống trùng |
+| `room_members` | `room_id`, `user_id` | Realtime |
+| `messages` | `room_id`, `user_id`, `content`, `image_path?`, `image_expired_at?` | Realtime. Ảnh hết hạn sau 90 ngày |
 
-## Quy tắc
+### Huyết áp và sức khoẻ
 
-1. **Mọi thay đổi là một file mới** trong `supabase/migrations/` (đánh số `0005_...`). Không sửa file đã chạy.
-2. File `0001` được sửa vài lần lúc đầu vì khi đó chưa chạy ở đâu; từ `0001` đã áp dụng lên Supabase thì cố định.
-3. **Mọi bảng bật RLS.** Hàm `security definer` luôn thu hồi quyền của `public`/`anon` trừ khi chủ ý công khai.
-4. Sau mỗi lần sửa schema, chạy kiểm tra bảo mật của Supabase (Advisors). Cảnh báo còn lại hiện là chủ ý: `is_username_available` công khai; `rls_auto_enable` do Supabase tạo.
-5. Không dùng `service_role` key trong app. App chỉ có URL và key publishable.
+| Bảng | Cột chính | Ghi chú |
+|---|---|---|
+| `bp_readings` | `systolic`, `diastolic`, `pulse?`, `measured_at`, `source`, `category` | `category` tự tính theo AHA 2017. `recorded_by` = người thân ghi hộ (null = chính chủ) |
+| ↳ phiên đo chuẩn | `session_id?`, `reading_no?`, `context?`, `rested_seconds?`, `protocol_ok?`, `symptoms?` | `protocol_ok` null = số cũ, không rõ có đủ chuẩn |
+| `ocr_records` | `title?`, `raw_text?`, `values?` (`[{label,value,unit}]`), `image_path?` | Ảnh và số đã đọc |
+| `health_profile` | `birth_year`, `sex`, các cờ bệnh nền, `height_cm?`, `weight_kg?`, `research_consent?` | Mỗi người một dòng |
+| `health_assessments` | `reading_id?`, `level`, `stroke_p`, `heart_p`, `details` | Máy chủ ghi, app chỉ đọc |
+| `health_feedback` | `assessment_id`, `verdict`, `note?` | Đợt thử nghiệm |
+| `health_qa` | `topic`, `question`, `answer`, `level?` | Hỏi Vy về sức khoẻ, xoá sau 90 ngày |
+
+### Thuốc
+
+| Bảng | Cột chính | Ghi chú |
+|---|---|---|
+| `med_plans` | `owner_id`, `title`, `start_date`, `end_date?`, `recheck_date?`, `status` | Một đơn thuốc |
+| `med_slots` | `plan_id`, `label`, `time_local`, `mode` (`bag`/`list`), `days_of_week`, `bags_remaining?` | Một cữ trong ngày (Sáng, Trưa...) |
+| `med_items` | `slot_id`, `name`, `strength?`, `qty`, `unit` | Thuốc trong cữ |
+| `med_prn` | `plan_id`, `name`, `instruction?`, `max_per_day?` | Thuốc khi cần |
+| `dose_events` | `slot_id?`, `due_at`, `window_end`, `status`, `snoozed_until?`, `escalation` | Từng lần uống. `pending` / `taken` / `skipped` / `missed`. Duy nhất theo (`slot_id`, `due_date`) |
+
+### Gia đình và an toàn
+
+| Bảng | Cột chính | Ghi chú |
+|---|---|---|
+| `family_links` | `owner_id` (người cao tuổi), `carer_id` (người thân), `relation`, `perms`, `status` | `relation`: `con`, `chau`, `vo_chong`, `khac`. `status`: `active`, `paused`, `revoked` |
+| `family_audit` | `owner_id`, `actor_id?`, `action`, `detail` | Nhật ký ai xem, ai sửa |
+| `link_codes` 🔒, `link_attempts` 🔒 | `code_hash`, `expires_at` | Mã mời lưu dạng băm, sống 10 phút; nhập sai nhiều bị chặn |
+| `sos_events` | `owner_id`, `lat?`, `lng?`, `status`, `handled_by?`, `cancelled`, `escalation` | |
+| `emergency_cards` | `blood_type?`, `allergies?`, `conditions?`, `contacts`, `own_phone?` | Thẻ y tế; Vy lấy số gọi điện ở đây |
+| `notice_log` 🔒 | `owner_id`, `kind`, `ref`, `day` | Chống gửi trùng thông báo |
+
+### Vy
+
+| Bảng | Nội dung |
+|---|---|
+| `voice_prefs` | Cách xưng hô, có đọc lời khuyên sau khi đo không |
+| `voice_aliases` | Cách gọi đã học ("con trai" → liên hệ nào) |
+| `voice_policy` 🔒 | Một dòng cấu hình: công tắc, hạn mức, mô hình |
+| `voice_tiers` 🔒 | Mức riêng từng người (`vip`, `off`) |
+| `voice_turns` 🔒 | Thống kê từng lượt, **không có lời nói** |
+| `voice_tts_log` 🔒 | Thống kê giọng đọc |
+| `live_users` 🔒 | Tài khoản được thử Vy Live |
+| `media_daily` | Nghe/xem gì, bao lâu mỗi ngày, để người thân xem |
+
+### Gói, phát hành, thông báo
+
+| Bảng | Nội dung |
+|---|---|
+| `plans`, `subscriptions`, `plan_settings` 🔒 | Gói Vy Live. Hiện các gói đều đang tắt |
+| `app_versions` | Bản app mới nhất theo `platform`: `android`, `android_preview`. **Sửa bảng này là gửi thông báo cập nhật tới mọi máy** |
+| `preview_testers` | Ai thấy bản thử |
+| `app_flags` | Công tắc tính năng: `community`, `camera` |
+| `device_tokens`, `push_prefs` | Máy nhận thông báo; tuỳ chọn và giờ yên tĩnh |
+
+### Hệ thống và thử nghiệm
+
+| Bảng | Nội dung |
+|---|---|
+| `events` | Nhật ký thao tác, lỗi app (`app_error`), giữ 90 ngày |
+| `provider_keys` 🔒 | Khoá các hãng AI, đã mã hoá |
+| `admin_audit` 🔒 | Nhật ký quản trị, trigger chặn sửa và xoá |
+| `api_rate` 🔒 | Đếm giới hạn tần suất |
+| `demo_alert_targets` 🔒, `demo_alerts` 🔒, `demo_alert_images` 🔒 | Cảnh báo thử từ camera. Ảnh giữ 1 ngày |
+| `demo_vitals` 🔒 | Nhịp tim, nhịp thở thử nghiệm qua WiFi, chỉ giữ bản mới nhất. **Không phải số y tế** |
+
+## Quyền của người thân
+
+`family_links.perms` có 8 mục bật/tắt: `health`, `record_bp`, `meds_view`, `meds_edit`, `location`, `profile_edit`, `vy_history`, `alerts`. Mặc định bật hết trừ `profile_edit` và `vy_history`.
+
+- `can_view(owner, kind)` và `can_edit(owner, kind)` là hai hàm mà RLS và RPC đều dùng. Bảng mới có dữ liệu của người cao tuổi thì chính sách cho người thân phải gọi hai hàm này.
+- Người thân **không bao giờ** đọc được: tin nhắn, `voice_*`, `ocr_records`, `health_feedback`, `push_prefs`, `device_tokens`.
+
+## Hàm app gọi được (RPC)
+
+Tất cả cần đăng nhập, trừ `is_username_available`.
+
+| Nhóm | Hàm |
+|---|---|
+| Tài khoản | `is_username_available(p_username)`, `set_my_role(p_role)`, `register_device(p_token, p_platform)`, `unregister_device(p_token)` |
+| Trò chuyện | `my_rooms()`, `create_group_room(p_name)`, `create_or_get_direct_room(p_username)`, `add_member_by_username(p_room, p_username)`, `community_users(p_query, p_limit)` |
+| Gia đình | `my_family()`, `create_link_code()`, `redeem_link_code(p_code, p_relation)`, `revoke_link(p_link)`, `set_link_perms(p_link, p_perms, p_status)`, `log_family_event(p_owner, p_action, p_detail)`, `nudge_measure(p_owner)` |
+| Thuốc | `save_med_plan(p_owner, p_plan, p_replace)`, `end_med_plan(p_plan)`, `set_dose(p_event, p_status, p_snooze_min)` |
+| An toàn | `trigger_sos(p_lat, p_lng)`, `update_sos_location(p_id, p_lat, p_lng)`, `ack_sos(p_id)`, `cancel_sos(p_id)`, `save_emergency_card(p_owner, p_card)` |
+| Gói | `plan_overview()`, `request_subscription(p_plan)`, `cancel_my_pending_subscription()` |
+| Giải trí | `add_media_time(p_topic, p_seconds, p_plays)` |
+| Thử nghiệm | `demo_alert_join(p_on)`, `demo_alert_me()`, `demo_alert_mine(p_id)`, `demo_alert_image(p_id)`, `ack_demo_alert(p_id)`, `demo_vitals_latest()` |
+| Dùng trong RLS | `is_room_member`, `can_view`, `can_edit`, `chat_image_room_ok` |
+
+Chỉ máy chủ hoặc cron gọi: `admin_stats`, `admin_voice_stats`, `admin_health_trial`, `consume_rate`, `consume_tts`, `has_live_plan`, `demo_alert_fire`, `demo_alert_set_image`, `demo_alert_status`, `demo_vitals_put`, `gen_doses`, `maintain_doses`, `meds_escalate`, `sos_escalate`, `family_daily`, `notice_once`, `notify_push`.
+
+## Trigger đáng chú ý
+
+| Bảng | Việc |
+|---|---|
+| `auth.users` | Tạo `profiles`, đồng bộ vai trò |
+| `messages`, `bp_readings`, `family_links`, `app_versions` | Gửi thông báo đẩy |
+| `events`, `messages` | Giới hạn tần suất, giới hạn ảnh |
+| `admin_audit` | Chặn sửa và xoá |
+
+## Việc tự chạy (pg_cron)
+
+Giờ UTC, cộng 7 ra giờ Việt Nam.
+
+| Việc | Lịch | Làm gì |
+|---|---|---|
+| `meds-escalate` | mỗi phút | Cữ quá 15 phút nhắc lại, quá 45 phút báo người thân |
+| `sos-escalate` | mỗi phút | SOS chưa ai nhận: 60 giây báo lại, 180 giây nhắc gọi 115 |
+| `meds-maintain` | 10 phút | Sinh cữ mới, đánh dấu cữ bỏ lỡ |
+| `family-daily` | 10 phút | Tóm tắt cuối ngày, sắp hết thuốc, tái khám (theo giờ từng người) |
+| `expire-subscriptions` | 00:05 | Hết hạn gói |
+| `prune-*` | hằng ngày | Xoá: `events`, `voice_turns`, `voice_tts_log` sau 90 ngày; `admin_audit` 180 ngày; `link_codes` 7 ngày; `api_rate` 3 ngày |
+
+## Kho tệp (Storage)
+
+| Bucket | Công khai | Dùng cho |
+|---|---|---|
+| `avatars` | Có | Ảnh đại diện; mỗi người chỉ ghi thư mục của mình |
+| `ocr-images` | Không | Ảnh máy đo; xem qua đường dẫn ký tạm |
+| `chat-images` | Không | Ảnh trong chat; thành viên phòng mới xem được |
+| `tts-cache` | Không | Câu đọc sẵn của Vy |
+| `camera-demo` | Có | Video mẫu cho màn camera |
+| `app-releases` | Có | Không còn dùng, APK nằm ở GitHub Releases |
+
+## Kiểm tra quyền
+
+`supabase/tests/family_rls.sql`, `meds_rls.sql`, `safety_rls.sql`. Mỗi tệp tạo dữ liệu thử, kiểm tra, rồi **cố ý báo lỗi `TEST_PASSED`** để huỷ hết dữ liệu. Thấy lỗi khác `TEST_PASSED` là hỏng.
+
+Đổi chính sách hoặc quyền gia đình thì phải chạy lại ba tệp này.
+
+## Gói miễn phí: cần nhớ
+
+- **Không có sao lưu tự động.** Cấu trúc nằm trong git, dữ liệu thì không. Nên xuất `pg_dump` định kỳ, cất ở nơi riêng tư.
+- Lâu không dùng thì dự án tự tạm dừng: mở app trước buổi trình diễn.
+- Giới hạn 500 MB dữ liệu, 1 GB tệp.
+
+## Việc nên làm
+
+Bộ kiểm tra của Supabase (27/12/2026) còn nhắc, chưa sửa:
+
+- `trg_push_bp`, `trg_push_link`, `trg_push_message`, `trg_push_update` chưa thu hồi quyền gọi của `anon`. Đây là hàm trigger nên không gọi trực tiếp được, nhưng nên thu hồi cho gọn.
+- Chưa bật kiểm tra mật khẩu đã bị lộ ở phần đăng nhập.
+
+`is_username_available` công khai là cố ý (form đăng ký cần), `rls_auto_enable` do Supabase tạo.
 
 ## Lịch sử migration
 
-| File | Nội dung |
+| Tệp | Nội dung |
 |---|---|
-| `0001_init.sql` | Bảng, trigger profile, bucket avatars, RLS, realtime cho `messages` |
-| `0002_harden_functions.sql` | Thu hồi quyền gọi hàm không cần thiết |
-| `0003_chat.sql` | Chỉ tự thêm vào phòng do mình tạo; hàm mời thành viên; giới hạn độ dài |
-| `0004_direct_chat.sql` | Chat 1-1, `my_rooms()`, realtime cho `room_members` |
-| `0005_ocr.sql` | Bucket `ocr-images`, cột `ocr_records.title`, index lịch sử |
-| `0006_events.sql` | Bảng `events`: nhật ký thao tác cho web admin |
-| `0007_bp_readings.sql` | Bảng `bp_readings`, hàm `bp_category()` (AHA 2017) |
-| `0008_hardening.sql` | Client chỉ tạo phòng nhóm; phòng 1-1 chỉ qua RPC |
-| `0009_username_self.sql` | `is_username_available` coi username của chính người đang đăng nhập là còn trống (hoàn tất hồ sơ thử lại an toàn) |
-| `0010_scale.sql` | Index, thống kê admin tính trong SQL, giới hạn tần suất dùng chung (`api_rate`) cho ~500 người dùng |
-| `0011_events_rate_limit_definer.sql` | Sửa lỗi "permission denied" khi ghi `events` (trigger đếm chạy dưới quyền chủ hàm) |
-| `0012_voice.sql` | Vy: `provider_keys`, `voice_policy`, `voice_turns`, `voice_tts_log`, `voice_aliases`, `voice_prefs`, `voice_tiers` |
-| `0013_chat_images.sql` | Gửi ảnh trong chat, ảnh hết hạn sau 90 ngày |
-| `0013_health.sql` | `health_profile`, `health_assessments` (đánh giá nguy cơ tự động) |
-| `0014_app_versions.sql` | Bảng `app_versions` cho tự cập nhật |
-| `0014_health_qa.sql` | `health_qa`: lịch sử hỏi Vy về sức khoẻ (xoá sau 90 ngày) |
-| `0015_community.sql` | `app_flags`, RPC `community_users` (cộng đồng thử nghiệm) |
-| `0016_health_trial.sql` | Đồng ý nghiên cứu, `health_feedback` (đợt thử nguy cơ) |
-| `0017_rooms_last_message.sql` | Tin cuối + số tin chưa đọc ở `my_rooms()` |
-| `0018_speak_advice.sql` | Công tắc "Đọc lời khuyên sau khi đo" trong `voice_prefs` |
-| `0019_push.sql` | `device_tokens`, `push_prefs`, trigger gọi Edge Function `push` |
-| `0020_health_profile_diabetes.sql` | Thêm tiểu đường vào hồ sơ sức khoẻ |
-| `0021_family_links.sql` | `family_links`, `link_codes`, `link_attempts`, `family_audit`: liên kết người thân |
-| `0022_family_rls.sql` | Người chăm sóc đã liên kết đọc được dữ liệu sức khoẻ theo quyền từng người (không mở tin nhắn, `voice_*`, OCR) |
-| `0023_family_push.sql` | Thông báo gia đình: huyết áp rất cao, có người liên kết/rời, "nhờ đo huyết áp" |
-| `0024_meds.sql` | Thuốc: `med_plans`, `med_slots`, `med_items`, `med_prn`, `dose_events`; múi giờ trong `profiles` |
-| `0025_meds_replace_fix.sql` | Đơn bị thay/kết thúc thì xoá mọi lần chưa uống của nó |
-| `0026_safety_net.sql` | SOS (`sos_events`), thẻ y tế (`emergency_cards`), tóm tắt cuối ngày, nhắc sắp hết/tái khám, giờ yên tĩnh, `notice_log` |
-| `0027_roles.sql` | Vai trò `elder` / `family` trong `profiles` |
-| `0028_camera.sql` | Cờ `camera` (mặc định tắt) |
-| `0029_openai_admin.sql` | Quản lý khoá OpenAI (mã hoá, chống trùng), nền cho Vy Live (`live_users`) |
-| `0030_profile_phones.sql` | `profile_phones`: số điện thoại để Vy gọi (bảng riêng) |
-| `0031_subscriptions.sql` | `plans`, `subscriptions`, `plan_settings`: gói Vy Live |
-| `0032_plan_request_wording.sql` | Thanh toán tượng trưng: người dùng gửi yêu cầu, admin Duyệt; đổi lời nhắn mặc định |
-| `0033_sos_v2.sql` | SOS gửi kèm vị trí, tự báo lại, nhắc gọi 115 |
-| `0034_preview_channel.sql` | Kênh bản thử `android_preview`, `preview_testers` |
-| `0035_bp_sessions.sql` | Phiên đo theo AHA/ACC: `session_id`, `reading_no`, `context`, `rested_seconds`, `protocol_ok`, `symptoms` (cột mới đều cho null) |
-| `0036_media_daily.sql` | `media_daily` + `add_media_time`: tóm tắt nghe/xem theo ngày cho người thân. **Chưa chạy trên Supabase** (chưa chạy thì tóm tắt luôn trống, app vẫn chạy) |
-| `0037_demo_alerts.sql` | `demo_alert_targets`, `demo_alerts`, hàm bắn/xác nhận cảnh báo DEMO |
-| `0038_demo_alert_optin.sql` | `demo_alert_join` / `demo_alert_me`: người dùng tự bật nhận cảnh báo thử |
+| 0001–0004 | Tài khoản, phòng chat, tin nhắn, chat 1-1 |
+| 0005 | OCR |
+| 0006, 0011 | Nhật ký `events` |
+| 0007 | Huyết áp |
+| 0008–0010 | Siết quyền, index, thống kê, giới hạn tần suất |
+| 0012 | Vy |
+| 0013 (hai tệp) | Ảnh trong chat; hồ sơ và đánh giá sức khoẻ |
+| 0014 (hai tệp) | `app_versions`; hỏi Vy về sức khoẻ |
+| 0015–0018 | Cộng đồng, thử nghiệm sức khoẻ, tin cuối, đọc lời khuyên |
+| 0019 | Thông báo đẩy |
+| 0020 | Thêm mục vào hồ sơ sức khoẻ |
+| 0021–0023 | Gia đình: liên kết, quyền, thông báo |
+| 0024–0025 | Thuốc |
+| 0026 | SOS, thẻ y tế, tóm tắt ngày, giờ yên tĩnh |
+| 0027 | Vai trò |
+| 0028 | Camera |
+| 0029 | Khoá OpenAI mã hoá, danh sách Vy Live, nhật ký quản trị |
+| 0030 | Số điện thoại |
+| 0031–0032 | Gói Vy Live |
+| 0033 | SOS kèm vị trí, báo lại |
+| 0034 | Kênh bản thử |
+| 0035 | Phiên đo huyết áp chuẩn |
+| 0036 | Tóm tắt nghe/xem |
+| 0037–0039 | Cảnh báo thử từ camera, tự bật nhận, ảnh kèm |
+| 0040 | Nhịp tim, nhịp thở thử nghiệm |
 
-## Gói free: cần biết
-
-- **Không có sao lưu tự động.** Cấu trúc nằm trong migration (Git). Dữ liệu thì thỉnh thoảng xuất bằng `pg_dump`. Nâng gói khi khách trả tiền.
-- **Tự tạm dừng** sau khoảng 1 tuần không hoạt động: mở app một lần trước buổi demo.
-- **Dung lượng:** database 500 MB, Storage 1 GB.
-- Nên có project thứ hai (free cho 2 project) để thử migration trước khi chạy lên project chính.
-
-## Kế hoạch tiếp theo (từ 13/11; xem `FEATURES.md` cho phần đã làm)
-
-| Bước | Thay đổi database |
-|---|---|
-| Tin cuối + số tin chưa đọc | Đã làm ở 0017 |
-| Mã mời vào phòng | `rooms.invite_code`; hàm `join_by_code` |
-| Rời phòng, đổi tên, đuổi thành viên | `room_members.role` (`owner` / `member`) |
-| Gửi ảnh trong chat | Đã làm ở 0013_chat_images |
-| `seed.sql` | Tài khoản và phòng mẫu cho demo |
-
-## bp_readings (migration 0007) — theo dõi huyết áp
-
-| Cột | Kiểu | Ghi chú |
-|---|---|---|
-| id | uuid PK | |
-| user_id | uuid → auth.users | mặc định `auth.uid()`, xoá user thì xoá theo |
-| systolic / diastolic | smallint | 50–300 / 30–200, ràng buộc systolic > diastolic |
-| pulse | smallint null | 20–250 |
-| measured_at | timestamptz | mặc định now() |
-| source | text | `ocr_ai` \| `ocr_local` \| `manual` |
-| ocr_record_id | uuid null → ocr_records | xoá bản ghi OCR thì để null |
-| note | text null | ≤ 500 ký tự |
-| category | text (generated) | `normal/elevated/stage1/stage2/crisis` theo AHA 2017, tính bởi `bp_category()` |
-
-RLS: người dùng chỉ đọc/thêm/sửa/xoá dòng của mình. Index `(user_id, measured_at desc)` cho biểu đồ, `(measured_at desc)` cho thống kê admin.
-Luồng: chụp máy đo → OCR → màn "Kết quả OCR" tự nhận SYS/DIA/PULSE và hiện công tắc "Lưu vào theo dõi huyết áp" → bấm Lưu thì ghi `ocr_records` + `bp_readings`.
-
-Cột thêm ở migration 0035 (phiên đo AHA/ACC, đều cho null): `session_id`, `reading_no` (1–3), `context` (`woke_up`/`exertion`/`caffeine_smoke`/`rested`), `rested_seconds`, `protocol_ok` (null = số đo cũ, không rõ có đủ chuẩn), `symptoms` (`chest_pain`/`short_breath`/`numb_weak`/`speech_vision`/`none`).
-
-## Bảng mới từ 0012 đến 0038 (nhóm theo việc)
-
-| Nhóm | Bảng |
-|---|---|
-| Vy | `provider_keys`, `voice_policy`, `voice_turns`, `voice_tts_log`, `voice_aliases`, `voice_prefs`, `voice_tiers`, `live_users`, `profile_phones` |
-| Sức khoẻ | `health_profile`, `health_assessments`, `health_qa`, `health_feedback` |
-| Thuốc | `med_plans`, `med_slots`, `med_items`, `med_prn`, `dose_events` |
-| Gia đình và an toàn | `family_links`, `link_codes`, `link_attempts`, `family_audit`, `sos_events`, `emergency_cards`, `notice_log` |
-| Thông báo | `device_tokens`, `push_prefs` |
-| Gói | `plans`, `subscriptions`, `plan_settings` |
-| Phát hành, cờ | `app_versions`, `preview_testers`, `app_flags` |
-| Quản trị, hệ thống | `events`, `admin_audit`, `api_rate` |
-| Giải trí | `media_daily` (chưa chạy 0036) |
-| Cảnh báo DEMO | `demo_alert_targets`, `demo_alerts` |
-
-Kiểm RLS bằng SQL: `supabase/tests/family_rls.sql`, `meds_rls.sql`, `safety_rls.sql`.
+Một số tệp migration nhắc tới `docs/VOICE_AGENT.md` và `docs/PREMIUM_LIVE_DESIGN.md`; hai tài liệu đó nay ở `docs/thiet_ke/`.

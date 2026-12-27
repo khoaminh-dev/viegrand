@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/voice/core/vy_reminders.dart';
+import 'package:viegrand/features/voice/core/vy_reminders.dart';
 
 DateTime at(int h, int m, [int d = 21]) => DateTime(2026, 11, d, h, m);
 

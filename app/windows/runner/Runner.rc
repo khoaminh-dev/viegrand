@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.viegrand" "\0"
-            VALUE "FileDescription", "vg_svthm" "\0"
+            VALUE "FileDescription", "viegrand" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "vg_svthm" "\0"
+            VALUE "InternalName", "viegrand" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.viegrand. All rights reserved." "\0"
-            VALUE "OriginalFilename", "vg_svthm.exe" "\0"
-            VALUE "ProductName", "vg_svthm" "\0"
+            VALUE "OriginalFilename", "viegrand.exe" "\0"
+            VALUE "ProductName", "viegrand" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

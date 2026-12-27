@@ -3,7 +3,7 @@ import 'dart:convert';
 import '../../voice/live/live_hybrid.dart' show foldVi;
 import 'youtube_service.dart';
 
-/// Trí nhớ nghe/xem của một người dùng (kế hoạch docs/KE_HOACH_VY_GIAI_TRI.md mục 5.3, Q2): bài đã nghe, bài thích,
+/// Trí nhớ nghe/xem của một người dùng (kế hoạch docs/thiet_ke/KE_HOACH_VY_GIAI_TRI.md mục 5.3, Q2): bài đã nghe, bài thích,
 /// bài không thích, chỗ xem dở. Chỉ nằm trên máy, theo tài khoản; người dùng tắt hoặc xoá được.
 /// Phần thuần (không Flutter) để kiểm thử.
 class MediaEntry {

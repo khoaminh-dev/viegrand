@@ -6,7 +6,7 @@ import '../../voice/core/vy_card.dart';
 import '../../voice/core/vy_core.dart';
 import '../../voice/core/vy_view.dart';
 
-/// Nhạc/video phải nhường chỗ cho Vy và cho việc quan trọng (kế hoạch docs/KE_HOACH_VY_GIAI_TRI.md mục 5.6,
+/// Nhạc/video phải nhường chỗ cho Vy và cho việc quan trọng (kế hoạch docs/thiet_ke/KE_HOACH_VY_GIAI_TRI.md mục 5.6,
 /// ưu tiên âm thanh đã chốt 20/11: SOS > nhắc thuốc > cuộc gọi > nhắc đo > Vy nói > nhạc).
 enum MediaAudio {
   /// Phát bình thường ở âm lượng người dùng chọn.

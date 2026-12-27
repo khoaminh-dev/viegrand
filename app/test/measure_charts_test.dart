@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/bp/domain/bp_models.dart';
-import 'package:vg_svthm/features/bp/presentation/providers/measure_controller.dart';
-import 'package:vg_svthm/features/bp/presentation/screens/measure_screen.dart';
-import 'package:vg_svthm/features/health/data/advice_speaker.dart';
-import 'package:vg_svthm/features/health/domain/health_models.dart';
-import 'package:vg_svthm/features/health/presentation/providers/health_providers.dart';
-import 'package:vg_svthm/features/health/presentation/risk_texts.dart';
-import 'package:vg_svthm/features/health/presentation/widgets/risk_charts.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/bp/domain/bp_models.dart';
+import 'package:viegrand/features/bp/presentation/providers/measure_controller.dart';
+import 'package:viegrand/features/bp/presentation/screens/measure_screen.dart';
+import 'package:viegrand/features/health/data/advice_speaker.dart';
+import 'package:viegrand/features/health/domain/health_models.dart';
+import 'package:viegrand/features/health/presentation/providers/health_providers.dart';
+import 'package:viegrand/features/health/presentation/risk_texts.dart';
+import 'package:viegrand/features/health/presentation/widgets/risk_charts.dart';
 
 class FakeSpeaker extends AdviceSpeaker {
   final said = <String>[];

@@ -4,12 +4,12 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vg_svthm/features/voice/core/vy_core.dart';
-import 'package:vg_svthm/features/voice/core/vy_settings.dart';
-import 'package:vg_svthm/features/voice/core/vy_view.dart';
-import 'package:vg_svthm/features/voice/domain/voice_models.dart';
-import 'package:vg_svthm/features/voice/live/live_lab_controller.dart';
-import 'package:vg_svthm/features/voice/presentation/voice_controller.dart';
+import 'package:viegrand/features/voice/core/vy_core.dart';
+import 'package:viegrand/features/voice/core/vy_settings.dart';
+import 'package:viegrand/features/voice/core/vy_view.dart';
+import 'package:viegrand/features/voice/domain/voice_models.dart';
+import 'package:viegrand/features/voice/live/live_lab_controller.dart';
+import 'package:viegrand/features/voice/presentation/voice_controller.dart';
 
 /// Vy thường giả: không đụng micro/loa, chỉ ghi lại thao tác.
 class FakeVoiceCtl extends VoiceController {

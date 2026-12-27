@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/voice/live/live_hybrid.dart';
+import 'package:viegrand/features/voice/live/live_hybrid.dart';
 
 void main() {
   test('foldVi bỏ dấu, chữ thường, gộp khoảng trắng', () {

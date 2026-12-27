@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/shared/widgets/big_tile.dart';
-import 'package:vg_svthm/shared/widgets/pill_nav_bar.dart';
-import 'package:vg_svthm/shared/widgets/status_chip.dart';
-import 'package:vg_svthm/shared/widgets/vy_orb.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/shared/widgets/big_tile.dart';
+import 'package:viegrand/shared/widgets/pill_nav_bar.dart';
+import 'package:viegrand/shared/widgets/status_chip.dart';
+import 'package:viegrand/shared/widgets/vy_orb.dart';
 
 Widget host(Widget child, {bool reduceMotion = false}) => MaterialApp(
   theme: AppTheme.light,

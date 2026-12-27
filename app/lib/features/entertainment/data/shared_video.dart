@@ -1,6 +1,6 @@
 import 'youtube_service.dart';
 
-/// Video người thân gửi cho mình qua tin nhắn (kế hoạch docs/KE_HOACH_VY_GIAI_TRI.md D3, K2).
+/// Video người thân gửi cho mình qua tin nhắn (kế hoạch docs/thiet_ke/KE_HOACH_VY_GIAI_TRI.md D3, K2).
 /// Không cần bảng riêng: đó là một tin nhắn thường có đường dẫn YouTube. Vy và bong bóng chat nhận ra đường dẫn đó
 /// để hiện thẻ xem được ngay thay vì chữ khó đọc, và để Vy báo "con gái gửi bác một video".
 class SharedVideo {

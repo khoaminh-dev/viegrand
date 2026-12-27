@@ -19,7 +19,7 @@ import '../presentation/voice_controller.dart';
 import 'live_hybrid.dart';
 import 'live_state.dart';
 
-/// Đợt A (thử nghiệm nội bộ) của Vy Live. Xem docs/PREMIUM_LIVE_DESIGN.md.
+/// Đợt A (thử nghiệm nội bộ) của Vy Live. Xem docs/thiet_ke/PREMIUM_LIVE_DESIGN.md.
 ///
 /// Chế độ R: OpenAI chọn hàm (Luna). Các hàm điều hướng/video/nhắn tin vẫn chỉ GIẢ LẬP; `read_bp` đọc thật.
 /// Chế độ C (kiểu lai): GPT-Live lo giọng nói; câu lệnh đi qua Vy cũ (`/api/voice/turn` đường chữ) để chọn hàm,

@@ -1,67 +1,115 @@
 # Kiến trúc
 
-Cập nhật: 27/11/2026, theo nhánh `feat/bp-aha-protocol` (app 1.0.52+53).
+Cập nhật: 27/12/2026, app 1.0.60 (build 61), migration đến 0040.
+
+## Bức tranh chung
 
 ```
-Flutter app (Android) ──► Supabase  (Auth, Postgres + RLS, Realtime, Storage, Edge Function `push`)
-        │                              ▲
-        │                              │ service role (chỉ máy chủ)
-        └─► Vercel `api/*` ────────────┘
-                 ├─► Groq (LLM, STT) · ElevenLabs (TTS) · Gemini (dự phòng)   — qua router xoay vòng key
-                 ├─► OpenAI (Vy Live, giọng thời gian thực)                    — khoá nằm mã hoá trong `provider_keys`
-                 └─► YouTube Data API (tìm video cho màn Giải trí)
+                         ┌───────────────────────────────────────────────┐
+ App Flutter (Android) ──┤ Supabase: đăng nhập, Postgres + RLS, Realtime, │
+   │        ▲            │ Storage. App đọc/ghi THẲNG, quyền do RLS chặn  │
+   │        │            └──────▲───────────────────────────┬─────────────┘
+   │        │ FCM               │ service role              │ trigger, pg_cron
+   │        │                   │ (chỉ máy chủ giữ)         ▼
+   │        └───────────────────┼────────────── Edge Function `push`
+   │                            │
+   └──► Vercel `api/*` ─────────┘
+          ├─► Groq        hiểu câu nói, chép giọng, đọc ảnh máy đo và đơn thuốc
+          ├─► DeepSeek    hiểu câu nói khi Groq lỗi hoặc chậm
+          ├─► ElevenLabs  chép giọng dự phòng; giọng đọc (app hiện tắt)
+          ├─► OpenAI      Vy Live: nói chuyện thời gian thực
+          └─► YouTube     tìm video
 
-Thông báo đẩy:  trigger/RPC trong Postgres ─► Edge Function `push` ─► FCM ─► máy người nhận
-Module ngoài (camera `roi_monitor`) ─► POST /api/alert/trigger ─► push `demo_alert`
+ roi_monitor (Windows, camera) ──► POST /api/alert/trigger ──► push cảnh báo thử nghiệm
+ Web quản trị /admin           ──► /api/admin/*
 ```
 
-## Thành phần
+Quy tắc chia việc:
 
-| Phần | Thư mục | Việc |
+- **App nói thẳng với Supabase** cho dữ liệu thường ngày (tin nhắn, số đo, lịch thuốc). Không có lớp máy chủ ở giữa, nên **quyền nằm ở RLS và các hàm SQL**.
+- **App đi qua `api/`** khi cần khoá bí mật hoặc cần tính toán không tin app: AI, YouTube, mô hình nguy cơ.
+- **Việc theo giờ và việc gửi cho người khác** (nhắc thuốc quá giờ, SOS chưa ai nhận) chạy trong Postgres bằng `pg_cron`, không phụ thuộc app có mở hay không.
+
+## Các phần
+
+| Phần | Thư mục | Công nghệ | Tài liệu |
+|---|---|---|---|
+| App | `app/` | Flutter, Riverpod, go_router | [APP.md](APP.md) |
+| Máy chủ | `api/` | Vercel Functions, Node, TypeScript; không dùng thư viện ngoài lúc chạy | [API.md](API.md) |
+| Cơ sở dữ liệu | `supabase/migrations/` | Postgres, RLS, pg_cron, pg_net, Vault | [DATABASE.md](DATABASE.md) |
+| Thông báo đẩy | `supabase/functions/push/` | Deno, FCM HTTP v1 | mục "Thông báo đẩy" bên dưới |
+| Web quản trị | `public/admin/index.html` | HTML + JS thuần, một tệp | [BAO_MAT_ADMIN.md](BAO_MAT_ADMIN.md) |
+| Camera | `roi_monitor/` | Python, YOLO, đóng gói exe | [API_CANH_BAO_DEMO.md](API_CANH_BAO_DEMO.md) |
+
+## Các luồng chính
+
+### Một câu nói với Vy (chế độ thường)
+
+1. App thu âm, gửi tiếng + trạng thái hội thoại + những gì đang hiện trên màn hình tới `/api/voice/turn`.
+2. Máy chủ chép thành chữ (Groq Whisper, lỗi thì ElevenLabs Scribe). Nghe không rõ thì hỏi lại, không đoán.
+3. `step()` trong `_lib/voice/dm.ts` quyết định. **Luật chạy trước**: khẩn cấp → nút đang có trên màn → các câu quen thuộc. Luật không hiểu mới gọi mô hình ngôn ngữ (Groq 3,5 giây, rồi DeepSeek 8 giây).
+4. Mô hình chỉ trả về *ý định và thông tin thô*. Thiếu gì thì hỏi, có cần xác nhận không, gửi cho ai: đều do mã quyết định.
+5. App nhận quyết định và **tự thực thi** ở một chỗ duy nhất: `voice_actions.dart`. Máy chủ không gửi tin, không gọi điện thay.
+6. App đọc câu trả lời bằng giọng của điện thoại.
+
+### Vy Live (nói chuyện thời gian thực)
+
+App tạo kết nối WebRTC, gửi SDP qua `/api/voice/turn` (`mode: "live_start"`), máy chủ dùng khoá OpenAI mở phiên `gpt-live-1` rồi trả SDP về; tiếng nói sau đó đi thẳng app ↔ OpenAI. Ở kiểu lai (C), Live lo nghe nói còn **câu lệnh vẫn đi qua luật của Vy thường**, nên hai chế độ làm được cùng một việc. Chỉ mở cho tài khoản có gói hoặc trong danh sách thử, có công tắc tắt khẩn cấp. Không mở được thì tự chuyển sang Vy thường.
+
+### Đo huyết áp
+
+Chụp màn hình máy đo → `/api/ocr` (chế độ `bp`) đọc SYS/DIA/PULSE → app kiểm tra và lưu `ocr_records` + `bp_readings` → `/api/health-risk` tính nguy cơ → hiện kết quả, đọc lời khuyên. Quy trình chuẩn: nghỉ 5 phút, đo 2 lần cách 1 phút, cùng `session_id`. Từ 180/120 cơ sở dữ liệu tự báo người thân có quyền nhận cảnh báo.
+
+**Chế độ trình diễn:** tài khoản có cờ `app_metadata.bp_demo` thì chụp ảnh nào cũng ra số đặt sẵn. Cờ này chỉ người có quyền quản trị Supabase đặt được. Nhớ tắt sau buổi trình diễn, vì số đó vẫn lưu như số đo thường.
+
+### Nhắc thuốc
+
+Lưu đơn bằng RPC `save_med_plan` → `gen_doses` sinh từng cữ vào `dose_events` theo múi giờ người dùng → app đặt báo thức ngay trên máy (mất mạng vẫn kêu) → quá 15 phút máy chủ nhắc lại, quá 45 phút báo người thân.
+
+### SOS
+
+Giữ nút 3 giây → RPC `trigger_sos` → người thân nhận thông báo kèm vị trí → bấm "Tôi đã nhận" (`ack_sos`). Sau 60 giây chưa ai nhận thì báo lại, sau 180 giây nhắc người bấm gọi 115. App không tự gọi 115.
+
+### Gia đình
+
+Người cao tuổi tạo mã 6 số (sống 10 phút, lưu dạng băm) → người thân nhập mã → `family_links` với quyền theo từng nhóm: `health`, `record_bp`, `meds_view`, `meds_edit`, `location`, `profile_edit`, `vy_history`, `alerts`. Mọi chính sách RLS và hàm đều hỏi `can_view` / `can_edit`. Tin nhắn không bao giờ mở cho người thân.
+
+## Thông báo đẩy
+
+Trigger hoặc hàm SQL gọi `notify_push(jsonb)` → `pg_net` gọi Edge Function `push` (kèm bí mật `x-push-secret` lấy từ Vault) → hàm tìm máy nhận, áp tuỳ chọn và giờ yên tĩnh → FCM.
+
+| `type` | Khi nào | Ai nhận |
 |---|---|---|
-| App Flutter | `app/` | Riverpod, go_router, supabase_flutter. Tính năng chia theo `lib/features/*` (auth, home, chat, bp, ocr, health, meds, family, safety, camera, voice, entertainment, plan, push, reminders, update, profile, community) |
-| Máy chủ | `api/` | Vercel Functions (Node, vùng `hnd1`, tối đa 30 giây). Mã dùng chung ở `api/_lib/` |
-| Cơ sở dữ liệu | `supabase/migrations/` | 0001–0038, mọi bảng bật RLS. Xem `DATABASE.md` |
-| Thông báo đẩy | `supabase/functions/push` | Edge Function gửi FCM. Việc quyết định ai nhận và khi nào nằm trong SQL (0019, 0023, 0026, 0037) |
-| Web admin | `public/admin` + `api/admin/*` | Đăng nhập admin, thống kê, quản lý khoá API, gói Vy Live. Xem `BAO_MAT_ADMIN.md` |
-| Kiểm thử | `app/test` (58 tệp), `api/_tests`, `supabase/tests` | Flutter test, test máy chủ, kiểm RLS bằng SQL |
+| `message` | Tin nhắn mới | Thành viên phòng |
+| `update` | `app_versions` có bản mới | Mọi máy |
+| `bp_alert` | Số đo từ 180/120 | Người thân có quyền `alerts` |
+| `family_link` | Có người liên kết hoặc gỡ | Người còn lại |
+| `nudge` | Người thân nhờ đo huyết áp | Người cao tuổi |
+| `meds_changed` | Người thân sửa lịch thuốc | Người cao tuổi |
+| `dose_nudge` / `dose_missed` | Quá 15 / 45 phút chưa uống | Người cao tuổi / người thân |
+| `sos`, `sos_repeat`, `sos_owner`, `sos_ack` | Các bước của SOS | Người thân / người bấm |
+| `digest`, `med_reminder` | Cuối ngày; sắp hết thuốc, sắp tái khám | Người thân; cả hai |
+| `demo_alert` | Module camera gọi | Tài khoản bật nhận cảnh báo thử |
 
-## Máy chủ (`api/`)
+`demo_alert` gửi dạng chỉ có dữ liệu để app Android tự bật còi (`AlertReceiver.kt`, `AlertSirenService.kt`) cả khi app đang đóng.
 
-| Đường dẫn | Việc |
+## Quyết định nên biết trước khi sửa
+
+| Quyết định | Lý do |
 |---|---|
-| `/api/voice/turn` | Một lượt Vy: nhận câu nói + ngữ cảnh màn hình, trả ý định (intent) và lời đáp. Xử lý bằng luật trước (`_lib/voice/dm.ts`, `dialect.ts`, `nav.ts`, `daily.ts`, `family.ts`, `video_nlu.ts`), chỉ gọi LLM khi luật không hiểu; có rào an toàn khẩn cấp, huyết áp, thuốc (`bp_guard.ts`) |
-| `/api/voice/tts`, `/api/tts` | Đọc giọng (ElevenLabs). Hiện app dùng giọng máy (`flutter_tts`) cho mọi câu; ElevenLabs tắt bằng `SpeechPlayer.serverVoice` |
-| `/api/stt`, `/api/llm` | Nhận giọng và gọi LLM (Groq), qua router xoay vòng key |
-| `/api/ocr` | Đọc ảnh máy đo (Groq vision); `mode=bp` chỉ đọc SYS/DIA/PULSE |
-| `/api/health-risk` | Đánh giá nguy cơ đột quỵ + tim mạch 10 năm sau mỗi lần đo hoặc khi sửa hồ sơ |
-| `/api/youtube` | Tìm video, lọc nhúng được + an toàn, cache 6 giờ |
-| `/api/alert/trigger`, `/api/alert/status` | Cảnh báo khẩn cấp DEMO cho module ngoài. Xem `API_CANH_BAO_DEMO.md` |
-| `/api/admin/*` | Đăng nhập, thống kê, cài đặt (khoá API, gói) |
-| `/api/cron/prune-chat-images` | Chạy 03:23 mỗi ngày: xoá ảnh chat quá 90 ngày, lịch sử hỏi Vy quá 90 ngày |
+| Luật trước, mô hình sau | Nhanh, miễn phí, đoán trước được, test được từng câu |
+| Máy chủ quyết định, app thực thi | Khoá không xuống app; app luôn kiểm tra lại trước khi làm |
+| Một lúc chỉ một giọng nói | Mọi bộ đọc phải qua `core/voice_focus.dart`, nếu không hai giọng chồng nhau |
+| Gộp nhiều đường dẫn vào một hàm | Vercel miễn phí cho tối đa 12 hàm mỗi lần triển khai, hiện dùng 11 |
+| Mô hình nguy cơ chạy ở máy chủ | Đổi được mà không cần phát hành app; app không tự ghi được kết quả |
+| Nhắc việc và thói quen nghe nhạc lưu trên máy | Riêng tư, chạy khi mất mạng. Đổi máy là mất |
 
-- **Giới hạn Vercel Hobby: tối đa 12 hàm mỗi lần deploy.** Vì vậy `/api/alert/*` đi qua một hàm `api/alert/[action].ts` (logic ở `_lib/alert_trigger.ts`, `_lib/alert_status.ts`) và `/api/llm`, `/api/stt`, `/api/tts` đi qua `api/[op].ts` (logic ở `_lib/proxy/`). Địa chỉ gọi không đổi. Thêm tệp mới trực tiếp vào `api/` thì phải đếm lại: hiện còn 11 hàm.
-- Router: mỗi nhà cung cấp có một key pool; gặp 401/403/429/5xx thì đánh dấu key nghỉ và thử key kế tiếp.
-- Khoá API do admin quản lý trong bảng `provider_keys`, lưu mã hoá (`_lib/secretbox.ts`). App không bao giờ giữ `service_role`.
+## Hạn chế đang có
 
-## Vy (trợ lý giọng nói)
-
-- Vy điều khiển toàn bộ app. Mọi màn hình, hành động và ý định được ghi trong `APP_MAP.md` (tài liệu sống: đổi giao diện thì sửa tệp này trong cùng thay đổi).
-- Hai chế độ: **Vy thường** (nghe → `/api/voice/turn` → app thực thi) và **Vy Live** (giọng thời gian thực qua WebRTC, theo gói trả phí; thiết kế ở `PREMIUM_LIVE_DESIGN.md`).
-- Các nhánh xử lý đáng chú ý: khẩn cấp (nói thẳng + nút Gọi 115 / Báo SOS, không tự gọi), thuốc an toàn (không nói liều), nhắc việc lưu trên máy, mở màn từ bất cứ đâu, giải trí (hiểu chủ đề, nhớ thói quen nghe), người thân hỏi tình hình cha mẹ.
-- Chi tiết: `VOICE_AGENT.md`, `VOICE_LATENCY.md`, `KE_HOACH_VY_GIAI_TRI.md`, `KE_HOACH_VY_TONG_THE.md`.
-
-## Vai trò và gia đình
-
-- Mỗi tài khoản là **người cao tuổi** (`elder`) hoặc **người thân** (`family`); vai trò quyết định bộ khung giao diện (migration 0027).
-- Liên kết người thân ↔ người cao tuổi đi qua mã mời và quyền theo từng nhóm dữ liệu (0021–0023). Thuốc, SOS, thẻ y tế khẩn cấp, tóm tắt cuối ngày: 0024–0026, 0033.
-- Gói Vy Live: người thân mua, người cao tuổi hưởng qua liên kết; admin xác nhận thanh toán (0031–0032).
-
-## Dữ liệu sức khoẻ
-
-- Huyết áp theo chuẩn AHA/ACC: ngồi nghỉ 5 phút, 2 số cách nhau 1 phút (0035, `_lib/health/bp_protocol.ts`). Danh sách tính năng ở `FEATURES.md`.
-- Mô hình nguy cơ chạy trên máy chủ (`_lib/health/models.ts`, `risk.ts`); app chỉ ghi hồ sơ và đọc kết quả.
-
-## Phát hành
-
-- Android, tự cập nhật qua bảng `app_versions`; có kênh bản thử `android_preview` cho tài khoản trong `preview_testers`. Xem `RELEASE.md`.
+- Chưa có môi trường thử riêng: mọi người dùng chung cơ sở dữ liệu và máy chủ thật.
+- Gói miễn phí: máy chủ tối đa 30 giây mỗi yêu cầu, Supabase tự tạm dừng khi lâu không dùng, không có sao lưu tự động.
+- Nhắc việc bằng giọng chưa tách theo tài khoản: hai người dùng chung máy sẽ thấy chung.
+- Vy chưa phân biệt được hai liên hệ trùng tên.
+- Trang quản trị dùng một tài khoản chung.
+- Mốc chia mức nguy cơ sức khoẻ còn tạm, chưa được bác sĩ duyệt.
+- iOS chưa phát hành, thông báo đẩy và còi cảnh báo mới làm cho Android.

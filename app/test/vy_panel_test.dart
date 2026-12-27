@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/voice/core/vy_greeting.dart';
-import 'package:vg_svthm/features/voice/core/vy_view.dart';
-import 'package:vg_svthm/features/voice/presentation/voice_overlay.dart';
-import 'package:vg_svthm/features/voice/presentation/vy_panel.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/voice/core/vy_greeting.dart';
+import 'package:viegrand/features/voice/core/vy_view.dart';
+import 'package:viegrand/features/voice/presentation/voice_overlay.dart';
+import 'package:viegrand/features/voice/presentation/vy_panel.dart';
 
 /// Ghi lại thao tác từ giao diện của panel.
 class Taps {

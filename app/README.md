@@ -1,17 +1,14 @@
-# vg_svthm
+# Viegrand: ứng dụng Flutter
 
-A new Flutter project.
+```bash
+flutter pub get
+flutter run --dart-define-from-file=env.json
+flutter analyze --no-fatal-infos
+flutter test
+```
 
-## Getting Started
+Cần `env.json` (mẫu: `env.example.json`) và, khi build Android, `android/app/google-services.json`. Xin người phụ trách.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Cấu trúc mã, quy ước, cách thêm màn: [docs/APP.md](../docs/APP.md)
+- Bản đồ màn hình: [docs/APP_MAP.md](../docs/APP_MAP.md)
+- Phát hành: [docs/RELEASE.md](../docs/RELEASE.md)

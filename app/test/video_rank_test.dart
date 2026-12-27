@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vg_svthm/core/router/routes.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/entertainment/data/video_rank.dart';
-import 'package:vg_svthm/features/entertainment/data/youtube_service.dart';
-import 'package:vg_svthm/features/entertainment/presentation/entertainment_providers.dart';
-import 'package:vg_svthm/features/entertainment/presentation/entertainment_screen.dart';
+import 'package:viegrand/core/router/routes.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/entertainment/data/video_rank.dart';
+import 'package:viegrand/features/entertainment/data/youtube_service.dart';
+import 'package:viegrand/features/entertainment/presentation/entertainment_providers.dart';
+import 'package:viegrand/features/entertainment/presentation/entertainment_screen.dart';
 
 VideoItem v(String id, String title, {int? secs, String author = 'Kênh'}) => VideoItem(
   id: id,

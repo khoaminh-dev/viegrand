@@ -1,7 +1,7 @@
 import '../../voice/live/live_hybrid.dart' show foldVi;
 import 'media_memory.dart';
 
-/// Vy chủ động gợi ý nhạc/video quen nghe đúng giờ quen (kế hoạch docs/KE_HOACH_VY_GIAI_TRI.md mục D).
+/// Vy chủ động gợi ý nhạc/video quen nghe đúng giờ quen (kế hoạch docs/thiet_ke/KE_HOACH_VY_GIAI_TRI.md mục D).
 /// Phần QUYẾT ĐỊNH, thuần để kiểm thử; việc "có đang bận không", "đã nhắc việc quan trọng hơn chưa" do bộ nhắc chung lo
 /// (`decideReminder`: thuốc > đo huyết áp > tin nhắn > gợi ý giải trí).
 class MediaSuggestion {

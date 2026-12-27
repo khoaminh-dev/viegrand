@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 // Phần thuần (không import nội bộ, kiểm thử bằng `node --test`) của Vy Live, Đợt A.
-// Xử lý yêu cầu nằm ở live_start.ts. Xem docs/PREMIUM_LIVE_DESIGN.md.
+// Xử lý yêu cầu nằm ở live_start.ts. Xem docs/thiet_ke/PREMIUM_LIVE_DESIGN.md.
 
 export type LiveMode = 'R' | 'C'; // R = Responses delegation (hàm tuỳ chỉnh), C = client delegation
 

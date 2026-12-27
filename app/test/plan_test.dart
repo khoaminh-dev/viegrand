@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/plan/data/plan_repository.dart';
-import 'package:vg_svthm/features/plan/domain/plan_models.dart';
-import 'package:vg_svthm/features/plan/presentation/plan_screen.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/plan/data/plan_repository.dart';
+import 'package:viegrand/features/plan/domain/plan_models.dart';
+import 'package:viegrand/features/plan/presentation/plan_screen.dart';
 
 class FakePlans implements PlanRepository {
   FakePlans(this.state);

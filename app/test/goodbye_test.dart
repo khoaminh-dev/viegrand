@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/voice/core/vi_text.dart';
+import 'package:viegrand/features/voice/core/vi_text.dart';
 
 void main() {
   test('chào tạm biệt: câu ngắn thì tự tắt, nằm trong câu khác thì không', () {

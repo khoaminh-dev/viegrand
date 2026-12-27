@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/safety/presentation/demo_vitals_screen.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/safety/presentation/demo_vitals_screen.dart';
 
 DemoVitals sample({bool simulated = false, int age = 1, bool weak = false}) => DemoVitals.fromJson({
   'device_id': 'esp-1',

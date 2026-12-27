@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/camera/data/camera_backend.dart';
-import 'package:vg_svthm/features/camera/domain/camera_events.dart';
-import 'package:vg_svthm/features/camera/domain/detection_data.dart';
-import 'package:vg_svthm/features/camera/presentation/camera_entry_card.dart';
-import 'package:vg_svthm/features/camera/presentation/camera_providers.dart';
-import 'package:vg_svthm/features/camera/presentation/camera_screen.dart';
-import 'package:vg_svthm/features/camera/presentation/detection_painter.dart';
+import 'package:viegrand/features/camera/data/camera_backend.dart';
+import 'package:viegrand/features/camera/domain/camera_events.dart';
+import 'package:viegrand/features/camera/domain/detection_data.dart';
+import 'package:viegrand/features/camera/presentation/camera_entry_card.dart';
+import 'package:viegrand/features/camera/presentation/camera_providers.dart';
+import 'package:viegrand/features/camera/presentation/camera_screen.dart';
+import 'package:viegrand/features/camera/presentation/detection_painter.dart';
 
 Map<String, dynamic> _obj(int id, String label, double x, double y, double w, double h) =>
     {'id': id, 'label': label, 'x': x, 'y': y, 'w': w, 'h': h};

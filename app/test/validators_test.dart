@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/utils/validators.dart';
+import 'package:viegrand/core/utils/validators.dart';
 
 void main() {
   test('email', () {

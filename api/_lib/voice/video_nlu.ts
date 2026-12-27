@@ -3,7 +3,7 @@
  * câu chung chung ("mở cái gì vui vui", "hôm nay có gì hay"), tâm trạng ("chán quá"), giấc ngủ ("mở gì cho dễ ngủ").
  * Mọi chuỗi vào đây đã bỏ dấu, chữ thường, đã gọt đệm (xem `tidy` trong dm.ts).
  *
- * Nguyên tắc (kế hoạch docs/KE_HOACH_VY_GIAI_TRI.md): làm trước, hỏi sau; câu hỏi tối đa một câu có gợi ý chạm được.
+ * Nguyên tắc (kế hoạch docs/thiet_ke/KE_HOACH_VY_GIAI_TRI.md): làm trước, hỏi sau; câu hỏi tối đa một câu có gợi ý chạm được.
  */
 
 export type VideoIntent =

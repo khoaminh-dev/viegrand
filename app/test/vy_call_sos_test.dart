@@ -4,15 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vg_svthm/core/router/app_router.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/safety/data/safety_repository.dart';
-import 'package:vg_svthm/features/safety/presentation/safety_providers.dart';
-import 'package:vg_svthm/features/safety/presentation/sos_widgets.dart' show phoneLauncherProvider;
-import 'package:vg_svthm/features/voice/core/vy_card.dart';
-import 'package:vg_svthm/features/voice/data/direct_caller.dart';
-import 'package:vg_svthm/features/voice/data/voice_actions.dart';
-import 'package:vg_svthm/features/voice/presentation/vy_cards.dart';
+import 'package:viegrand/core/router/app_router.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/safety/data/safety_repository.dart';
+import 'package:viegrand/features/safety/presentation/safety_providers.dart';
+import 'package:viegrand/features/safety/presentation/sos_widgets.dart' show phoneLauncherProvider;
+import 'package:viegrand/features/voice/core/vy_card.dart';
+import 'package:viegrand/features/voice/data/direct_caller.dart';
+import 'package:viegrand/features/voice/data/voice_actions.dart';
+import 'package:viegrand/features/voice/presentation/vy_cards.dart';
 
 class FakeSafety implements SafetyRepository {
   int triggers = 0;

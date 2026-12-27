@@ -1,5 +1,5 @@
 /**
- * Chạy các câu nói mà LUẬT chưa bắt (rơi sang LLM) qua LLM THẬT để biết Vy hiểu ra sao (kế hoạch docs/KE_HOACH_VY_TONG_THE.md đợt 8).
+ * Chạy các câu nói mà LUẬT chưa bắt (rơi sang LLM) qua LLM THẬT để biết Vy hiểu ra sao (kế hoạch docs/thiet_ke/KE_HOACH_VY_TONG_THE.md đợt 8).
  * Không nằm trong `npm test` vì cần khoá và mạng. Dùng Groq (nhanh, hạn mức miễn phí lớn); DeepSeek dự phòng như bản thật.
  *
  * Cách chạy (PowerShell):

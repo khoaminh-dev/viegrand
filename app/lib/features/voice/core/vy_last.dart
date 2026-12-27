@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Trí nhớ hội thoại ngắn hạn (kế hoạch docs/KE_HOACH_VY_TONG_THE.md đợt 7): Vy vừa đọc tin của ai thì
+/// Trí nhớ hội thoại ngắn hạn (kế hoạch docs/thiet_ke/KE_HOACH_VY_TONG_THE.md đợt 7): Vy vừa đọc tin của ai thì
 /// "trả lời là dạ" hiểu là trả lời đúng người đó. Hết hạn sau [lastTtl]; chỉ nhớ tên, không nhớ nội dung tin.
 class VyLast {
   const VyLast({required this.replyTo, required this.at});

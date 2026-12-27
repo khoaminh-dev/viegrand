@@ -1,5 +1,5 @@
 /**
- * Chuẩn hoá cách nói vùng miền và biến thể về cách nói chuẩn TRƯỚC khi so luật (kế hoạch docs/KE_HOACH_VY_TONG_THE.md mục 5.1).
+ * Chuẩn hoá cách nói vùng miền và biến thể về cách nói chuẩn TRƯỚC khi so luật (kế hoạch docs/thiet_ke/KE_HOACH_VY_TONG_THE.md mục 5.1).
  * Lỗi gốc: người dùng miền Nam nói "coi thời sự" mà không luật nào biết "coi" = "xem" nên câu rơi sang LLM và bị mở nhầm Giải trí.
  *
  * Đầu vào đã bỏ dấu, chữ thường, một dấu cách giữa các từ (đầu ra của `norm`). Chỉ dùng để HIỂU ý định;

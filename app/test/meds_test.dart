@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/meds/data/meds_repository.dart';
-import 'package:vg_svthm/features/meds/domain/meds_models.dart';
-import 'package:vg_svthm/features/meds/presentation/med_plan_edit_screen.dart';
-import 'package:vg_svthm/features/meds/presentation/med_plan_list_screen.dart';
-import 'package:vg_svthm/features/meds/presentation/meds_providers.dart';
-import 'package:vg_svthm/features/meds/presentation/meds_view.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/meds/data/meds_repository.dart';
+import 'package:viegrand/features/meds/domain/meds_models.dart';
+import 'package:viegrand/features/meds/presentation/med_plan_edit_screen.dart';
+import 'package:viegrand/features/meds/presentation/med_plan_list_screen.dart';
+import 'package:viegrand/features/meds/presentation/meds_providers.dart';
+import 'package:viegrand/features/meds/presentation/meds_view.dart';
 
 class FakeMeds implements MedsRepository {
   FakeMeds({List<Dose>? doses, List<MedPlan>? plans})

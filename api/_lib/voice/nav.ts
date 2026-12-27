@@ -1,5 +1,5 @@
 /**
- * Điều hướng toàn cục và các việc về thuốc/huyết áp cần luật riêng (kế hoạch docs/KE_HOACH_VY_TONG_THE.md đợt 4, 5).
+ * Điều hướng toàn cục và các việc về thuốc/huyết áp cần luật riêng (kế hoạch docs/thiet_ke/KE_HOACH_VY_TONG_THE.md đợt 4, 5).
  * Câu vào đây đã bỏ dấu, chữ thường, đã chuẩn hoá cách nói vùng miền (xem dialect.ts).
  *
  * Lỗi gốc: "mở cộng đồng", "mở thẻ y tế", "mời người thân" chỉ chạy khi màn đang mở tình cờ có đúng điều khiển đó.

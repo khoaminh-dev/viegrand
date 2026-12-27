@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vg_svthm/app.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/bp/presentation/providers/bp_providers.dart';
-import 'package:vg_svthm/features/health/data/health_repository.dart';
-import 'package:vg_svthm/features/health/domain/health_models.dart';
-import 'package:vg_svthm/features/health/presentation/providers/health_providers.dart';
-import 'package:vg_svthm/features/health/presentation/screens/health_history_screen.dart';
-import 'package:vg_svthm/features/health/presentation/screens/health_setup_screen.dart';
-import 'package:vg_svthm/features/health/presentation/widgets/risk_view.dart';
+import 'package:viegrand/app.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/bp/presentation/providers/bp_providers.dart';
+import 'package:viegrand/features/health/data/health_repository.dart';
+import 'package:viegrand/features/health/domain/health_models.dart';
+import 'package:viegrand/features/health/presentation/providers/health_providers.dart';
+import 'package:viegrand/features/health/presentation/screens/health_history_screen.dart';
+import 'package:viegrand/features/health/presentation/screens/health_setup_screen.dart';
+import 'package:viegrand/features/health/presentation/widgets/risk_view.dart';
 
 import 'auth_flow_test.dart' show FakeAuthRepository, settle;
 

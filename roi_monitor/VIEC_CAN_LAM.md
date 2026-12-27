@@ -15,9 +15,9 @@ Bản exe trên laptop (release `roi-demo-v1`) được đóng gói **trước k
    một thư mục tạm trước. Nếu không biết đã sửa file nào, hỏi chủ dự án, đừng đoán.
 2. **Lấy mã mới:**
    ```powershell
-   git clone https://github.com/khoaminh-dev/vg_svthm.git
+   git clone https://github.com/khoaminh-dev/viegrand.git
    ```
-   (đã có repo thì `git checkout main` rồi `git pull`). Làm việc trong thư mục `vg_svthm\roi_monitor`.
+   (đã có repo thì `git checkout main` rồi `git pull`). Làm việc trong thư mục `viegrand\roi_monitor`.
 3. **Ghép bản sửa** vào mã mới (so từng chỗ, không chép đè cả file: `alert_client.py` và `roi_monitor.py` vừa đổi).
 4. **Tạo môi trường đóng gói** (một lần, tải khoảng vài GB). Máy đã dùng để đóng gói bản cũ: Python 3.14.7.
    ```powershell

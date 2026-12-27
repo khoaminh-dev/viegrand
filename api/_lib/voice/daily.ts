@@ -1,5 +1,5 @@
 /**
- * Việc hằng ngày và kịch bản an toàn trả lời bằng luật, không gọi LLM (kế hoạch docs/KE_HOACH_VY_TONG_THE.md đợt 1, 3):
+ * Việc hằng ngày và kịch bản an toàn trả lời bằng luật, không gọi LLM (kế hoạch docs/thiet_ke/KE_HOACH_VY_TONG_THE.md đợt 1, 3):
  * giờ, ngày, thời tiết, nhắc giờ, cỡ chữ, tâm sự, ngưỡng huyết áp, thuốc nguy hiểm.
  *
  * Nguyên tắc: không chẩn đoán, không khuyên liều thuốc; chuyện nguy hiểm thì chỉ hướng dẫn gọi bác sĩ/dược sĩ/115.

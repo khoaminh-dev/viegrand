@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/voice_focus.dart';
+import 'package:viegrand/core/voice_focus.dart';
 
 void main() {
   test('một lúc chỉ một giọng: claim ngắt giọng khác', () async {

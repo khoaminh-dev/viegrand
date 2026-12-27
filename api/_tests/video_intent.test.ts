@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { step, norm, type Contact, type Nlu, type Ui } from '../_lib/voice/dm.ts';
 
 // Kiểm thử bằng CHỮ, miễn phí: người cao tuổi nói gì về giải trí thì Vy phải ra đúng việc, và không gọi LLM khi luật đủ.
-// Danh mục tình huống: docs/KE_HOACH_VY_GIAI_TRI.md mục 4.
+// Danh mục tình huống: docs/thiet_ke/KE_HOACH_VY_GIAI_TRI.md mục 4.
 
 const contacts: Contact[] = [
   { id: 'u1', kind: 'direct', name: 'Nguyễn Văn Hùng', username: 'hung' },

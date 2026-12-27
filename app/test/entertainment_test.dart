@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/entertainment/data/youtube_service.dart';
-import 'package:vg_svthm/features/entertainment/presentation/entertainment_providers.dart';
-import 'package:vg_svthm/features/entertainment/presentation/entertainment_screen.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/entertainment/data/youtube_service.dart';
+import 'package:viegrand/features/entertainment/presentation/entertainment_providers.dart';
+import 'package:viegrand/features/entertainment/presentation/entertainment_screen.dart';
 
 class FakeSearch implements VideoSearch {
   final queries = <String>[];

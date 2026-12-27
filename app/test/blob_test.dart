@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/shared/blob/blob_engine.dart';
-import 'package:vg_svthm/shared/blob/blob_expressions.dart';
-import 'package:vg_svthm/shared/blob/blob_face.dart';
-import 'package:vg_svthm/shared/blob/blob_shape.dart';
-import 'package:vg_svthm/shared/blob/blob_types.dart';
-import 'package:vg_svthm/shared/widgets/vy_orb.dart';
+import 'package:viegrand/shared/blob/blob_engine.dart';
+import 'package:viegrand/shared/blob/blob_expressions.dart';
+import 'package:viegrand/shared/blob/blob_face.dart';
+import 'package:viegrand/shared/blob/blob_shape.dart';
+import 'package:viegrand/shared/blob/blob_types.dart';
+import 'package:viegrand/shared/widgets/vy_orb.dart';
 
 void run(BlobEngine e, double secs, {OrbMode mode = OrbMode.idle, bool awake = false, BlobMood mood = BlobMood.calm, double? level, int emphasis = 0}) {
   for (var i = 0; i < secs * 60; i++) {

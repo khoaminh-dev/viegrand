@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/bp/domain/bp_protocol.dart';
-import 'package:vg_svthm/shared/honorific.dart';
+import 'package:viegrand/features/bp/domain/bp_protocol.dart';
+import 'package:viegrand/shared/honorific.dart';
 
 String _snake(String camel) => camel.replaceAllMapped(
   RegExp(r'[A-Z]|[0-9]+'),

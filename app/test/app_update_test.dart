@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/update/data/update_repository.dart';
-import 'package:vg_svthm/features/update/domain/app_update.dart';
-import 'package:vg_svthm/features/update/presentation/update_gate.dart';
-import 'package:vg_svthm/features/update/presentation/update_providers.dart';
+import 'package:viegrand/features/update/data/update_repository.dart';
+import 'package:viegrand/features/update/domain/app_update.dart';
+import 'package:viegrand/features/update/presentation/update_gate.dart';
+import 'package:viegrand/features/update/presentation/update_providers.dart';
 
 Map<String, dynamic> row({int latest = 5, int min = 1, String? url = 'https://x.test/a.apk', String? sha}) => {
   'latest_build': latest,

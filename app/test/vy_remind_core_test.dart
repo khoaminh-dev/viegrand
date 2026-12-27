@@ -5,14 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/voice/core/vy_card.dart';
-import 'package:vg_svthm/features/voice/core/vy_core.dart';
-import 'package:vg_svthm/features/voice/core/vy_settings.dart';
-import 'package:vg_svthm/features/voice/core/vy_view.dart';
-import 'package:vg_svthm/features/voice/live/live_lab_controller.dart';
-import 'package:vg_svthm/features/voice/presentation/vy_cards.dart';
-import 'package:vg_svthm/features/voice/presentation/voice_controller.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/voice/core/vy_card.dart';
+import 'package:viegrand/features/voice/core/vy_core.dart';
+import 'package:viegrand/features/voice/core/vy_settings.dart';
+import 'package:viegrand/features/voice/core/vy_view.dart';
+import 'package:viegrand/features/voice/live/live_lab_controller.dart';
+import 'package:viegrand/features/voice/presentation/vy_cards.dart';
+import 'package:viegrand/features/voice/presentation/voice_controller.dart';
 
 import 'vy_core_test.dart' show FakeLive, FakeSay, FakeVoiceCtl;
 

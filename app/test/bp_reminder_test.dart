@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/bp/data/bp_reminder_plan.dart';
+import 'package:viegrand/features/bp/data/bp_reminder_plan.dart';
 
 void main() {
   final now = DateTime(2026, 11, 17, 7, 0);

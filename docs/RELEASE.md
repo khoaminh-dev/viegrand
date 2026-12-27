@@ -6,7 +6,7 @@ App tự hỏi bảng `app_versions` lúc mở. Có bản mới thì hiện hộ
 
 ## Mỗi lần phát hành
 1. Tăng số sau dấu `+` trong `app/pubspec.yaml` (vd `1.0.1+2`). Số này là versionCode, phải luôn tăng.
-2. Chạy script (build arm64 để APK nhỏ, khoảng 50 MB; máy ảo x86 không cài được bản này):
+2. Chạy script (build arm64 để APK nhỏ, khoảng 92 MB; máy ảo x86 không cài được bản này):
    ```bash
    scripts/release_android.sh "Thêm gửi ảnh trong chat"
    ```

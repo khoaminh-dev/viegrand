@@ -3,7 +3,7 @@
 > **Tài liệu sống.** Vy điều khiển toàn bộ app, nên mỗi lần thiết kế hoặc đổi giao diện/tính năng đều phải cập nhật tệp này **trong cùng một thay đổi**.
 > Mục tiêu: sau khi chốt thiết kế, có đủ thông tin để thiết kế "đường đi" (intent, slot, lệnh) cho agent mà không phải dò lại mã nguồn.
 
-Cập nhật lần cuối: 24/11/2026 (Vy tổng thể đợt 1–7; trước đó tối giản thao tác)).
+Cập nhật lần cuối: 27/12/2026 (viết lại mục 1, 3, 4, 5 theo mã của bản 61).
 
 ---
 
@@ -21,28 +21,52 @@ Cập nhật lần cuối: 24/11/2026 (Vy tổng thể đợt 1–7; trước đ
 
 ## 1. Màn hình (đang có trong app)
 
-Mã hành động ở cột "Hành động" ghi theo dạng `màn.việc`. Ô "Agent" nói agent hiện điều khiển được tới mức nào.
+Đối chiếu với `core/router/routes.dart` ngày 27/12/2026. Cột "Vy mở bằng" là ý định máy chủ trả về; "—" là Vy chưa mở thẳng được, người dùng tự bấm. Đã ở trong màn thì Vy bấm được các nút màn đó đăng ký (cột cuối, `VyControl`).
 
-| `screen_id` | Route | Mục đích | Hành động (người dùng) | Agent hiện nay |
+### Thanh dưới
+
+| Màn | Đường dẫn | Mục đích | Vy mở bằng | Nút đăng ký cho Vy |
 |---|---|---|---|---|
-| `home` | `/` (tab 1) | Trang chủ kiểu ảnh thật toàn nền (đổi theo buổi): lời chào, số huyết áp gần nhất rất lớn, khối Vy (blob) và nút "Đo huyết áp". Không còn ô "Làm nhanh" | `home.open_profile` (bấm avatar), `home.open_vy` (bấm blob), `home.open_bp` (bấm số huyết áp), `home.measure` | Mở Chat/Đo/Huyết áp: **có** (`open_feature`, `measure_bp`). Mở hồ sơ: **chưa** |
-| `rooms` | `/rooms` (tab 2, tên hiển thị "Tin nhắn") | Danh sách phòng chat | `rooms.open_room(room)`, `rooms.new_chat` (mở sheet: chat riêng / nhóm) | Mở một phòng theo tên: **có** (`open_chat`). Tạo chat mới: **chưa** |
-| `room` | `/rooms/:id` (không có thanh điều hướng) | Một cuộc chat, tin nhắn realtime | `room.send_text`, `room.quick_reply(text)` (Dạ / Cảm ơn / Đã ăn cơm rồi / Gọi lại giúp nhé), `room.send_image(+chú thích)`, `room.open_members` (nhóm), `room.open_vy` | Gửi tin chữ: **có** (`send_message`, có xác nhận). Gửi ảnh, đọc tin: **chưa** |
-| `room.members` | (sheet) | Thành viên nhóm | `members.invite(username)` | **Chưa** |
-| `bp` (tên hiển thị **"Sức khoẻ"**) | `/bp` (tab 3) | Sức khoẻ: huyết áp gần nhất, biểu đồ, lịch sử | `bp.capture` (mở OCR), `bp.delete(reading)` | Mở màn: **có** (`show_bp`). Đọc số gần nhất: **có** (`read_bp`). Xoá: **chưa** |
-| `profile` | `/profile` (tab 4) | Hồ sơ: thông tin tài khoản, phiên bản app, đăng xuất | `profile.sign_out` (có hộp xác nhận "Ở lại / Đăng xuất") | **Chưa** |
-| `measure` | `/measure` (toàn màn hình, ẩn nút Vy) | Đo huyết áp một chạm kiểu Locket: camera + nút chụp; chụp xong tự đọc (AI), phân loại, lưu `ocr_records` + `bp_readings`, nhận xét | `measure.shoot`, `measure.pick_gallery`, `measure.flip`, `measure.flash`, `measure.retake`, `measure.open_history`, `measure.close` | `measure_bp` mở màn này: **có**. Tự bấm chụp: **chưa** (cần agent bấm `measure.shoot`) |
-|| `open_feature` | `feature` = `chat` | `ocr` | `bp` | `fun` || `/ocr` | Chụp/chọn ảnh máy đo, danh sách bản ghi OCR | `ocr.scan_camera`, `ocr.scan_gallery`, `ocr.open_record(record)` | Mở màn và hướng dẫn chụp: **có** (`measure_bp`). Tự bấm chụp: **chưa** |
-| `ocr.edit` | `/ocr/edit` (extra: bản nháp) | Sửa các chỉ số vừa đọc, lưu | `ocr_edit.change_value(field, value)`, `ocr_edit.save` | **Chưa** |
-| `ocr.detail` | `/ocr/detail` (extra: bản ghi) | Xem một bản ghi | `ocr_detail.copy`, `ocr_detail.delete` | **Chưa** |
-| `community` | `/community` (toàn màn hình; lối vào là nút "Tìm người" ở thanh trên của `rooms`, chỉ hiện khi cờ `community` bật) | **Chỉ dùng cho đợt thử nghiệm.** Danh sách mọi người dùng (RPC `community_users`), tìm theo tên/@username, bấm "Nhắn tin" để mở chat riêng (kết bạn) | `rooms.open_community`, `community.search(query)`, `community.start_chat(username)` | **Chưa** |
-| `login` | `/login` | Đăng nhập email/Google | (chưa đăng nhập, Vy tắt) | Không áp dụng |
-| `register` | `/register` | Đăng ký | (Vy tắt) | Không áp dụng |
-| `complete_profile` | `/complete-profile` | Hoàn tất hồ sơ sau đăng nhập Google | (Vy tắt) | Không áp dụng |
+| Trang chủ (người cao tuổi) | `/` | Việc kế tiếp, huyết áp gần nhất, thuốc hôm nay, SOS, lối tắt | `go_home` | `nav.home`, `home.sos` (chỉ người dùng tự giữ) |
+| Gia đình (người thân) | `/` | Tình hình người mình chăm sóc | `go_home` | |
+| Tin nhắn | `/rooms` | Danh sách cuộc chat | `open_feature` = `chat` | `rooms.new_chat`, `rooms.other` |
+| Sức khoẻ | `/bp` | Huyết áp, biểu đồ, lịch thuốc | `show_bp`, `open_feature` = `bp` | `bp.measure`, `bp.risk`, `meds.add`, `meds.scan`, `meds.manage` |
+| Cảnh báo (người thân) | `/alerts` | Các việc cần chú ý | `open_screen` = `alerts` | |
+| Hồ sơ | `/profile` | Tài khoản, cài đặt Vy, thông báo, đăng xuất | `open_screen` = `profile` | `prof.*`; đăng xuất và đổi vai trò phải tự bấm |
 
-Ghi chú:
-- `/rooms/:id`, `/ocr/edit`, `/ocr/detail` nhận dữ liệu qua `extra` (đối tượng `Room`, `OcrDraft`, `OcrRecord`). Agent **không** đi thẳng tới `ocr.edit` / `ocr.detail` được nếu thiếu dữ liệu; phải đi qua màn cha.
-- Vy chỉ bật khi đã đăng nhập và hồ sơ đầy đủ (`enabled` trong `VoiceOverlay`).
+### Màn phụ
+
+| Màn | Đường dẫn | Mục đích | Vy mở bằng | Nút đăng ký cho Vy |
+|---|---|---|---|---|
+| Phòng chat | `/rooms/:id` | Nhắn tin, gửi ảnh | `open_chat` | |
+| Tìm người | `/community` | Danh sách người dùng, sau cờ `community` | `open_screen` = `community` | `dlg.community.*` |
+| Đo huyết áp | `/measure` | Nghỉ, chụp máy đo, đọc số, lưu | `measure_bp`, `open_feature` = `ocr` | `measure.*` |
+| Giải trí | `/entertainment` | Nhạc, video theo chủ đề | `open_feature` = `fun` | `ent.*` |
+| Trình phát | `/entertainment/play` | Xem, nghe | `play_video` | `player.*` |
+| Các lịch thuốc | `/meds/plans/:owner` | Danh sách đơn | `open_screen` = `meds_plans` | `plans.new`, `plans.scan` |
+| Sửa lịch thuốc | `/meds/plan/:owner` | Tạo, sửa một đơn | — | `plan.save` |
+| Chụp đơn thuốc | `/meds/scan/:owner` | Đọc đơn từ ảnh | `open_screen` = `meds_scan` | `scan.*` |
+| Hồ sơ sức khoẻ | `/health-profile`, `/health-setup` | Tuổi, bệnh nền | `open_screen` = `health_profile` | `setup.next`, `setup.skip` |
+| Lịch sử đánh giá | `/health-history` | Các lần tính nguy cơ | `open_screen` = `health_history` | |
+| Thẻ y tế khẩn cấp | `/emergency/:owner` | Nhóm máu, dị ứng, số cần gọi | `open_screen` = `emergency_card` | |
+| SOS | `/sos/:id` | Trạng thái một lần báo | `sos_start` (đếm ngược, có Huỷ) | |
+| Mời người thân | `/family/invite` | Tạo mã 6 số | `open_screen` = `family_invite` | `invite.create`, `invite.share` |
+| Nhập mã | `/family/join` | Người thân liên kết | — | |
+| Trang một người | `/family/person/:id` | Người thân xem chi tiết | — | |
+| Nhật ký gia đình | `/family/audit` | Ai đã xem, sửa gì | — | |
+| Gói Vy Live | `/plan` | Xem, đăng ký gói | — | |
+
+### Trước khi vào app và màn thử nghiệm
+
+| Màn | Đường dẫn | Ghi chú |
+|---|---|---|
+| Đăng nhập, đăng ký, hoàn tất hồ sơ | `/login`, `/register`, `/complete-profile` | Vy tắt |
+| Chọn vai trò | `/choose-role`, `/choose-role/change` | |
+| Camera | `/camera` | Trình diễn, sau cờ `camera` |
+| Cảnh báo thử, nhịp tim thử | `/alert/:id`, `/vitals` | Thử nghiệm, không phải số y tế |
+| Phòng thử Vy Live | `/live-lab` | Mở bằng cách chạm 7 lần vào dòng phiên bản |
+
+Ba màn OCR cũ (`/ocr`, `/ocr/edit`, `/ocr/detail`) đã xoá ngày 21/11/2026.
 
 ## 2. Thành phần dùng chung (có mặt ở nhiều màn)
 
@@ -54,55 +78,44 @@ Ghi chú:
 | Hộp thoại cập nhật | `global.update_gate` | Chặn khi bản app thấp hơn `min_supported_build`. Agent **không** được tự bấm cập nhật |
 | Thanh thông báo (snackbar) | `global.snackbar` | Kết quả/ lỗi ngắn. Vy nên đọc lại lỗi quan trọng |
 
-## 3. Intent Vy đã hỗ trợ (server `api/_lib/voice/dm.ts` + `voice_controller.dart` + `voice_actions.dart`)
+## 3. Ý định Vy hỗ trợ
 
-| Intent | Slot | Xác nhận | Việc app làm | Sau khi chạy |
-|---|---|---|---|---|
-| `send_message` | `room_id`, `content` | **Có** (Gửi/Sửa/Hủy) | gửi tin chữ vào phòng, mở phòng | thu gọn màn Vy |
-| `open_chat` | `room_id` | Không | mở phòng chat | thu gọn màn Vy |
-| `open_feature` | `feature` = `chat` | `ocr` | `bp` | `fun` |\| `ocr` \| `bp` | Không | `router.go` tới màn tương ứng | thu gọn màn Vy |
-| `measure_bp` | — | Không | mở `ocr`, nhắc chụp màn máy đo | thu gọn màn Vy |
-| `show_bp` | — | Không | mở| `open_feature` | `feature` = `chat` | `ocr` | `bp` | `fun` | thu gọn màn Vy |
-| `read_bp` | — | Không | đọc lần đo gần nhất (từ `bpReadingsProvider`) | màn Vy **giữ mở** |
-| `go_home` / `go_back` | — | Không | về trang chủ / lùi một màn | thu gọn màn Vy |
-| `emergency` (nhận diện lời khẩn cấp) | — | — | Vy trả lời khẩn, không thực thi lệnh | — |
-| `cancel` / `repeat` | — | — | huỷ lượt / nhắc lại câu trước | — |
+Quyết định ở `api/_lib/voice/dm.ts`, thực thi ở `VoiceActions.execute()` (`voice_actions.dart`). Đối chiếu ngày 27/12/2026.
 
-Hội thoại nhiều bước: dialog gửi lên server ở mỗi lượt gồm `task`, `pending`, `expects` (`command`, `free_text`, `yes_no`, `choice`, `name`), `choices`. Vy tự mở mic sau khi hỏi (`expects_reply`).
+| Nhóm | Ý định | Việc app làm |
+|---|---|---|
+| Liên lạc | `send_message` | Gửi tin; **có xác nhận**, thẻ đếm ngược có Huỷ |
+| | `open_chat`, `read_messages` | Mở phòng; đọc tin mới |
+| | `call_contact` | Gọi điện; thẻ đếm ngược có Huỷ |
+| Huyết áp | `measure_bp`, `show_bp`, `read_bp` | Mở màn đo; mở biểu đồ; đọc lần đo gần nhất |
+| | `record_bp` | Ghi số đo nói bằng lời; **có xác nhận** |
+| Sức khoẻ | `health_status` | Trả lời từ khuôn câu và số liệu thật |
+| Thuốc | `read_meds`, `mark_dose`, `snooze_dose`, `skip_dose` | Đọc lịch; đánh dấu đã uống; nhắc lại sau; bỏ qua cữ |
+| Gia đình | `family_info` | Người thân hỏi về huyết áp, thuốc, tình hình chung |
+| Giải trí | `play_video`, `video_control` | Tìm và phát; dừng, tiếp, tua, bài khác |
+| Nhắc, cài đặt | `set_reminder`, `adjust_setting` | Đặt nhắc việc; đổi cài đặt như cỡ chữ |
+| Đi lại | `open_feature`, `open_screen`, `go_home`, `go_back` | `open_feature` nhận `chat`, `ocr`, `bp`, `fun`; `open_screen` nhận các tên ở mục 1 |
+| Trên màn hình | `invoke_control`, `choose_item`, `point_control` | Bấm nút đã đăng ký; chọn mục trong danh sách; chỉ chỗ một nút |
+| | `scroll`, `read_list` | Cuộn; đọc danh sách đang hiện |
+| An toàn | `emergency`, `sos_start` | Hướng dẫn khẩn cấp; bắt đầu báo SOS |
+| Khác | `help`, `chitchat`, `unsupported` | Chỉ trả lời |
 
-Giọng đọc: **giọng máy (flutter_tts) cho mọi câu** từ 13/11/2026; ElevenLabs tắt bằng `SpeechPlayer.serverVoice = false`.
+Hội thoại nhiều bước: app gửi lại ở mỗi lượt `task`, `pending`, `expects`, `choices`. Vy tự mở mic sau khi hỏi (`expects_reply`). Giọng đọc là giọng của điện thoại; ElevenLabs đang tắt bằng `SpeechPlayer.serverVoice = false`.
 
-## 4. Khoảng trống cần thiết kế cho agent (đề xuất, chưa làm)
+## 4. Việc Vy chưa làm được
 
-Các hành động người dùng làm được bằng tay nhưng Vy chưa gọi được. Chọn theo mức hữu ích cho người lớn tuổi:
+| Việc | Ghi chú |
+|---|---|
+| Gửi ảnh cho ai đó | Người dùng tự bấm trong phòng chat |
+| Mời thêm người vào nhóm | |
+| Xoá số đo, xoá lịch sử | Khi làm phải xác nhận và nói rõ không hoàn tác được |
+| Mở thẳng: nhập mã gia đình, trang một người, nhật ký gia đình, gói Vy Live | Xem dấu "—" ở mục 1 |
+| Phân biệt hai liên hệ trùng tên | Lỗi đã biết |
+| Đăng xuất, đổi vai trò | Cố ý: người dùng phải tự bấm |
 
-| Ưu tiên | Hành động đề xuất | Gợi ý intent / slot | Xác nhận |
-|---|---|---|---|
-| Cao | Đọc tin nhắn mới nhất của một người | `read_messages(room_id, count)` | Không |
-| Cao | Gửi ảnh vừa chụp cho ai đó | `send_image(room_id, source)` | Có |
-| Cao | Chụp máy đo và lưu chỉ số | `scan_bp()` → `ocr.edit.save` | Có (đọc lại số rồi xác nhận) |
-| Cao | Hỏi chỉ số sức khoẻ theo thời gian ("tuần này thế nào") | `summarize_health(range)` | Không |
-| Vừa | Nhập chỉ số bằng lời | `add_bp(sys, dia, pulse)` | Có |
-| Vừa | Gọi / nhắn nhanh người thân đã đặt tên ("con trai") | dùng `voice_aliases` (đã có) | Có |
-| Vừa | Tạo chat mới, mời thành viên | `new_chat`, `invite_member` | Có |
-| Vừa | Xoá bản ghi / chỉ số | `delete_record`, `delete_bp` | **Có, nói rõ không hoàn tác được** |
-| Thấp | Đăng xuất | `sign_out` | Có |
-| Thấp | Đổi cách xưng hô (bác/cô/chú…) | `set_honorific` | Không (hiện chưa có giao diện) |
+## 5. Sổ đăng ký nút (`ControlRegistry`)
 
-## 5. Hướng kỹ thuật để agent bền vững (đề xuất)
-
-Một **sổ đăng ký năng lực (capability registry)** duy nhất trong mã làm nguồn sự thật, thay vì rải rác ở `dm.ts`, `voice_controller.dart` và giao diện:
-
-```
-Screen(id, route, title, parent?)
-Action(id, screen, label, slots[], needsConfirm, destructive, sayOnDone, execute())
-```
-
-- Giao diện (nút), TalkBack (`Semantics`) và agent **cùng đọc** sổ này, nên thêm một nút mới là agent có hành động tương ứng.
-- Server lấy danh sách hành động khả dụng theo `screen` của lượt (đã gửi `screen`) để gợi ý cho LLM, nên LLM không bịa lệnh.
-- Mỗi hành động có test: gọi bằng agent và bằng nút ra cùng kết quả.
-
-Chưa làm; sẽ chốt khi xong thiết kế toàn bộ màn hình.
+Màn hình khai báo nút (`VyControl`) và danh sách (`VyList`); app gửi những gì đang hiện lên máy chủ ở mỗi lượt, nên Vy chỉ bấm được thứ thật sự có trên màn. Bốn mức xác nhận và cách thêm nút: [APP.md](APP.md#vy-trong-app-featuresvoice).
 
 ---
 
@@ -138,7 +151,7 @@ Chưa làm; sẽ chốt khi xong thiết kế toàn bộ màn hình.
 - Cài đặt cách xưng hô của Vy (`profile.set_honorific`).
 - Chế độ tối (để sau).
 | 13/11/2026 | **OCR:** bỏ công tắc "Đọc bằng AI"; luôn đọc bằng AI (`ocr_ai`). Bỏ action tương ứng, không còn `toggle_ai_ocr` | Agent không cần bật/tắt AI |
-| 13/11/2026 | **Đo một chạm:** thêm màn `measure` (`/measure`, gói `camera`, quyền CAMERA). Home, tab Sức khoẻ và intent `measure_bp` giờ mở `measure` thay vì `ocr`;| `open_feature` | `feature` = `chat` | `ocr` | `bp` | `fun` |(bản ghi tổng quát) hiện không còn lối vào từ UI | Quyết định có giữ `ocr` cho hoá đơn/bảng biểu |
+| 13/11/2026 | **Đo một chạm:** thêm màn `measure` (`/measure`, gói `camera`, quyền CAMERA). Home, tab Sức khoẻ và intent `measure_bp` giờ mở `measure` thay vì `ocr`; màn `ocr` (bản ghi tổng quát) hiện không còn lối vào từ UI | Quyết định có giữ `ocr` cho hoá đơn/bảng biểu |
 | 13/11/2026 | **Cộng đồng (thử nghiệm):** bảng `app_flags` (khoá `community`), RPC `community_users`, màn `/community`, nút "Tìm người" ở màn Tin nhắn (đã chuyển từ trang chủ 13/11). Tắt sau đợt test bằng `update app_flags set enabled=false where key='community'` | Thêm màn `community` và hành động `community.start_chat`; agent có thể dùng làm cách tìm người để nhắn khi còn bật |
 
 | 13/11/2026 | **Trang chủ kiểu Oura:** ảnh thật CC0 toàn nền theo buổi (`assets/images/`, nguồn `docs/CREDITS.md`), số huyết áp lớn, blob Vy gradient méo theo nhịp (`VyOrb`), nút kính mờ "Đo huyết áp". Bỏ các ô "Làm nhanh" (trùng thanh dưới) | Semantics giữ nguyên tên hành động; blob là lối vào Vy thứ hai cạnh nút giữa thanh dưới |

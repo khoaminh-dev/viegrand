@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:vg_svthm/core/errors/app_failure.dart';
-import 'package:vg_svthm/features/ocr/data/api_ocr_engine.dart';
+import 'package:viegrand/core/errors/app_failure.dart';
+import 'package:viegrand/features/ocr/data/api_ocr_engine.dart';
 
 void main() {
   late Directory dir;

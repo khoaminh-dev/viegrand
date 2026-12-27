@@ -1,4 +1,4 @@
-# Kế hoạch sửa UI/UX (từ docs/UI_FLOW_AUDIT.md)
+# Kế hoạch sửa UI/UX (từ docs/thiet_ke/UI_FLOW_AUDIT.md)
 
 Nhánh: `ui-modern`. Mỗi đợt = 1 commit, `flutter test` xanh, kiểm trên máy ảo `emulator-5554`, ghi `docs/APP_MAP.md`.
 Quy tắc chung: không gọi/SOS thật trên máy ảo; xoá dữ liệu thử khỏi Supabase prod; chưa phát hành.

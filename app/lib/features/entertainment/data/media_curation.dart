@@ -1,6 +1,6 @@
 import '../../voice/live/live_hybrid.dart' show foldVi;
 
-/// Danh mục tuyển chọn và rào chắn nội dung (kế hoạch docs/KE_HOACH_VY_GIAI_TRI.md mục 5.4, mục I).
+/// Danh mục tuyển chọn và rào chắn nội dung (kế hoạch docs/thiet_ke/KE_HOACH_VY_GIAI_TRI.md mục 5.4, mục I).
 /// Mọi chuỗi so sánh đã bỏ dấu, chữ thường.
 ///
 /// QUAN TRỌNG: danh sách "nguồn tin cậy" dưới đây chỉ là dấu hiệu chung (bệnh viện, bác sĩ, viện, đài truyền hình),

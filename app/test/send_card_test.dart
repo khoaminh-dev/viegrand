@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/voice/core/vy_card.dart';
-import 'package:vg_svthm/features/voice/data/voice_actions.dart';
-import 'package:vg_svthm/features/voice/domain/voice_models.dart';
-import 'package:vg_svthm/features/voice/presentation/vy_cards.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/voice/core/vy_card.dart';
+import 'package:viegrand/features/voice/data/voice_actions.dart';
+import 'package:viegrand/features/voice/domain/voice_models.dart';
+import 'package:viegrand/features/voice/presentation/vy_cards.dart';
 
 Widget host(SendCard c) => MaterialApp(
   theme: AppTheme.light,

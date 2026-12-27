@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/profile/data/phone_repository.dart';
+import 'package:viegrand/features/profile/data/phone_repository.dart';
 
 void main() {
   test('normalizePhone: bỏ khoảng trắng/dấu, giữ + đầu, chỉ nhận 8–15 chữ số', () {

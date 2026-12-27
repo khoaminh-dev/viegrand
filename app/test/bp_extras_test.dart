@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/bp/domain/bp_models.dart';
-import 'package:vg_svthm/features/bp/domain/bp_protocol.dart';
-import 'package:vg_svthm/features/bp/domain/bp_repository.dart';
-import 'package:vg_svthm/features/bp/presentation/providers/bp_providers.dart';
-import 'package:vg_svthm/features/bp/presentation/providers/measure_controller.dart';
-import 'package:vg_svthm/features/bp/presentation/screens/measure_screen.dart';
-import 'package:vg_svthm/features/health/data/advice_speaker.dart';
-import 'package:vg_svthm/features/health/presentation/providers/health_providers.dart';
-import 'package:vg_svthm/shared/honorific.dart';
+import 'package:viegrand/features/bp/domain/bp_models.dart';
+import 'package:viegrand/features/bp/domain/bp_protocol.dart';
+import 'package:viegrand/features/bp/domain/bp_repository.dart';
+import 'package:viegrand/features/bp/presentation/providers/bp_providers.dart';
+import 'package:viegrand/features/bp/presentation/providers/measure_controller.dart';
+import 'package:viegrand/features/bp/presentation/screens/measure_screen.dart';
+import 'package:viegrand/features/health/data/advice_speaker.dart';
+import 'package:viegrand/features/health/presentation/providers/health_providers.dart';
+import 'package:viegrand/shared/honorific.dart';
 
 import 'measure_charts_test.dart' show FakeRunner, FakeSpeaker, bigScreen;
 

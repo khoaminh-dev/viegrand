@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vg_svthm/features/bp/domain/bp_models.dart';
-import 'package:vg_svthm/features/bp/domain/bp_voice.dart';
-import 'package:vg_svthm/features/reminders/user_reminders.dart';
-import 'package:vg_svthm/features/voice/core/vy_last.dart';
-import 'package:vg_svthm/features/voice/core/vy_reminders.dart';
-import 'package:vg_svthm/shared/widgets/elder_text_scale.dart';
+import 'package:viegrand/features/bp/domain/bp_models.dart';
+import 'package:viegrand/features/bp/domain/bp_voice.dart';
+import 'package:viegrand/features/reminders/user_reminders.dart';
+import 'package:viegrand/features/voice/core/vy_last.dart';
+import 'package:viegrand/features/voice/core/vy_reminders.dart';
+import 'package:viegrand/shared/widgets/elder_text_scale.dart';
 
-// Kế hoạch Vy tổng thể (docs/KE_HOACH_VY_TONG_THE.md) đợt 3, 5, 7: nhắc việc, đọc lịch sử huyết áp, trí nhớ ngắn hạn, cỡ chữ.
+// Kế hoạch Vy tổng thể (docs/thiet_ke/KE_HOACH_VY_TONG_THE.md) đợt 3, 5, 7: nhắc việc, đọc lịch sử huyết áp, trí nhớ ngắn hạn, cỡ chữ.
 
 DateTime d(int day, int h, int m) => DateTime(2026, 11, day, h, m);
 BpReading r(int sys, int dia, DateTime at, {int? pulse}) => BpReading(systolic: sys, diastolic: dia, pulse: pulse, measuredAt: at);

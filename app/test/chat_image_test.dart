@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:vg_svthm/features/chat/data/supabase_chat_repository.dart';
-import 'package:vg_svthm/features/chat/domain/message.dart';
-import 'package:vg_svthm/features/chat/presentation/widgets/message_input.dart';
+import 'package:viegrand/features/chat/data/supabase_chat_repository.dart';
+import 'package:viegrand/features/chat/domain/message.dart';
+import 'package:viegrand/features/chat/presentation/widgets/message_input.dart';
 
 // PNG 1x1 hợp lệ để ảnh xem trước giải mã được.
 final _png = base64Decode(

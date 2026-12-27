@@ -1,5 +1,5 @@
 /**
- * Vy cho người thân (vai trò Gia đình): hỏi về cha/mẹ đang theo dõi (kế hoạch docs/KE_HOACH_VY_TONG_THE.md đợt 6).
+ * Vy cho người thân (vai trò Gia đình): hỏi về cha/mẹ đang theo dõi (kế hoạch docs/thiet_ke/KE_HOACH_VY_TONG_THE.md đợt 6).
  * Chỉ nhận khi `ui.context.role === 'family'`; việc của chính người hỏi ("huyết áp của tôi") vẫn đi đường cũ.
  * Câu vào đây đã bỏ dấu, chữ thường, đã chuẩn hoá cách nói vùng miền.
  *

@@ -1,6 +1,6 @@
 // Bộ não hội thoại: nhận câu nói (đã chuyển thành chữ) + trạng thái hiện tại → quyết định bước kế tiếp.
 // Nguyên tắc: LLM chỉ "hiểu" (intent + slot thô). Việc đủ/thiếu slot, hỏi lại, xác nhận, phân giải người nhận
-// đều do code ở đây quyết định để chắc chắn và kiểm thử được. Xem docs/VOICE_AGENT.md mục 4.
+// đều do code ở đây quyết định để chắc chắn và kiểm thử được. Xem docs/thiet_ke/VOICE_AGENT.md mục 4.
 
 import { guardBpSay } from './bp_guard.js';
 import { ordinalFromText, resolveUiCommand, type UiContext, type UiControl } from './ui_cmd.js';

@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../app"
 
 NOTES="${1:-}"
-REPO="khoaminh-dev/vg_svthm"
+REPO="khoaminh-dev/viegrand"
 VERSION_LINE=$(grep -E '^version:' pubspec.yaml | head -1 | awk '{print $2}')
 NAME="${VERSION_LINE%%+*}"
 BUILD="${VERSION_LINE##*+}"

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/chat/presentation/providers/chat_providers.dart';
-import 'package:vg_svthm/features/chat/presentation/screens/room_list_screen.dart';
-import 'package:vg_svthm/features/community/presentation/community_providers.dart';
-import 'package:vg_svthm/features/family/domain/family_models.dart';
-import 'package:vg_svthm/features/family/presentation/family_providers.dart';
-import 'package:vg_svthm/features/profile/data/phone_repository.dart';
-import 'package:vg_svthm/features/voice/data/direct_caller.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/chat/presentation/providers/chat_providers.dart';
+import 'package:viegrand/features/chat/presentation/screens/room_list_screen.dart';
+import 'package:viegrand/features/community/presentation/community_providers.dart';
+import 'package:viegrand/features/family/domain/family_models.dart';
+import 'package:viegrand/features/family/presentation/family_providers.dart';
+import 'package:viegrand/features/profile/data/phone_repository.dart';
+import 'package:viegrand/features/voice/data/direct_caller.dart';
 
 import 'community_chat_test.dart' show FakeChat, bigScreen;
 

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/entertainment/presentation/media_audio.dart';
-import 'package:vg_svthm/features/voice/core/vy_card.dart';
-import 'package:vg_svthm/features/voice/core/vy_core.dart';
-import 'package:vg_svthm/features/voice/core/vy_view.dart';
+import 'package:viegrand/features/entertainment/presentation/media_audio.dart';
+import 'package:viegrand/features/voice/core/vy_card.dart';
+import 'package:viegrand/features/voice/core/vy_core.dart';
+import 'package:viegrand/features/voice/core/vy_view.dart';
 
 class _FakeVy extends VyCore {
   @override

@@ -4,21 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/meds/data/med_scan_client.dart';
-import 'package:vg_svthm/features/meds/domain/med_scan_models.dart';
-import 'package:vg_svthm/features/meds/domain/meds_models.dart';
-import 'package:vg_svthm/features/meds/presentation/med_plan_edit_screen.dart';
-import 'package:vg_svthm/features/meds/presentation/med_scan_screen.dart';
-import 'package:vg_svthm/features/meds/presentation/meds_providers.dart';
-import 'package:vg_svthm/features/ocr/domain/ocr_models.dart';
-import 'package:vg_svthm/features/ocr/domain/ocr_repositories.dart';
-import 'package:vg_svthm/features/ocr/presentation/providers/ocr_providers.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/meds/data/med_scan_client.dart';
+import 'package:viegrand/features/meds/domain/med_scan_models.dart';
+import 'package:viegrand/features/meds/domain/meds_models.dart';
+import 'package:viegrand/features/meds/presentation/med_plan_edit_screen.dart';
+import 'package:viegrand/features/meds/presentation/med_scan_screen.dart';
+import 'package:viegrand/features/meds/presentation/meds_providers.dart';
+import 'package:viegrand/features/ocr/domain/ocr_models.dart';
+import 'package:viegrand/features/ocr/domain/ocr_repositories.dart';
+import 'package:viegrand/features/ocr/presentation/providers/ocr_providers.dart';
 
 import 'meds_test.dart' show FakeMeds, bigScreen;
-import 'package:vg_svthm/features/meds/domain/med_redact.dart';
+import 'package:viegrand/features/meds/domain/med_redact.dart';
 
 class _Ocr implements OcrEngine {
   _Ocr(this.text);

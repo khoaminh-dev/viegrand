@@ -4,9 +4,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/shared/blob/blob_engine.dart';
-import 'package:vg_svthm/shared/blob/blob_painter.dart';
-import 'package:vg_svthm/shared/blob/blob_types.dart';
+import 'package:viegrand/shared/blob/blob_engine.dart';
+import 'package:viegrand/shared/blob/blob_painter.dart';
+import 'package:viegrand/shared/blob/blob_types.dart';
 
 // Tạo ảnh tổng hợp các trạng thái để xem bằng mắt; chỉ chạy khi đặt BLOB_SHEET=đường dẫn.
 void main() {

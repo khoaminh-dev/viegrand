@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/app.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/auth/presentation/screens/register_screen.dart';
-import 'package:vg_svthm/features/family/presentation/family_invite_screen.dart';
-import 'package:vg_svthm/features/family/presentation/family_providers.dart';
-import 'package:vg_svthm/features/home/presentation/elder_home_screen.dart';
+import 'package:viegrand/app.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/auth/presentation/screens/register_screen.dart';
+import 'package:viegrand/features/family/presentation/family_invite_screen.dart';
+import 'package:viegrand/features/family/presentation/family_providers.dart';
+import 'package:viegrand/features/home/presentation/elder_home_screen.dart';
 
 import 'auth_flow_test.dart' show FakeAuthRepository, settle;
 

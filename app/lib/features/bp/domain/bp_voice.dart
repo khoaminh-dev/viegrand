@@ -1,6 +1,6 @@
 import 'bp_models.dart';
 
-/// Đọc lịch sử huyết áp bằng giọng (kế hoạch docs/KE_HOACH_VY_TONG_THE.md F5): "số đo hôm qua", "trung bình một tuần",
+/// Đọc lịch sử huyết áp bằng giọng (kế hoạch docs/thiet_ke/KE_HOACH_VY_TONG_THE.md F5): "số đo hôm qua", "trung bình một tuần",
 /// "cao nhất tuần này", "mấy lần đo gần đây". Chỉ đọc số và mức theo chuẩn, KHÔNG khuyên gì (nguyên tắc AHA đã chốt).
 const bpHistoryModes = {'yesterday', 'week_avg', 'week_max', 'week_min', 'recent'};
 

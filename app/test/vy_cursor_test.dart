@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/entertainment/data/youtube_service.dart';
-import 'package:vg_svthm/features/entertainment/presentation/entertainment_screen.dart';
-import 'package:vg_svthm/features/voice/core/control_locator.dart';
-import 'package:vg_svthm/features/voice/core/control_registry.dart';
-import 'package:vg_svthm/features/voice/core/vy_cursor.dart';
+import 'package:viegrand/features/entertainment/data/youtube_service.dart';
+import 'package:viegrand/features/entertainment/presentation/entertainment_screen.dart';
+import 'package:viegrand/features/voice/core/control_locator.dart';
+import 'package:viegrand/features/voice/core/control_registry.dart';
+import 'package:viegrand/features/voice/core/vy_cursor.dart';
 
 class FakeSurface implements VyCursorSurface {
   final events = <String>[];

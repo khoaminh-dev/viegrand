@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vg_svthm/core/router/app_router.dart';
-import 'package:vg_svthm/core/router/routes.dart';
-import 'package:vg_svthm/core/router/safe_pop.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/entertainment/data/youtube_service.dart';
-import 'package:vg_svthm/features/entertainment/presentation/entertainment_providers.dart';
-import 'package:vg_svthm/features/entertainment/presentation/entertainment_screen.dart';
-import 'package:vg_svthm/features/voice/core/control_registry.dart';
-import 'package:vg_svthm/features/voice/data/voice_actions.dart';
-import 'package:vg_svthm/features/voice/domain/voice_models.dart';
+import 'package:viegrand/core/router/app_router.dart';
+import 'package:viegrand/core/router/routes.dart';
+import 'package:viegrand/core/router/safe_pop.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/entertainment/data/youtube_service.dart';
+import 'package:viegrand/features/entertainment/presentation/entertainment_providers.dart';
+import 'package:viegrand/features/entertainment/presentation/entertainment_screen.dart';
+import 'package:viegrand/features/voice/core/control_registry.dart';
+import 'package:viegrand/features/voice/data/voice_actions.dart';
+import 'package:viegrand/features/voice/domain/voice_models.dart';
 
 // Lỗi b51 (24/11/2026): Vy mở màn bằng router.go nên nút Quay lại (context.pop) không còn gì để thoát, người dùng bị kẹt.
 

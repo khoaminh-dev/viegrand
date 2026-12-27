@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/ocr/domain/ocr_models.dart';
-import 'package:vg_svthm/features/ocr/domain/ocr_parser.dart';
+import 'package:viegrand/features/ocr/domain/ocr_models.dart';
+import 'package:viegrand/features/ocr/domain/ocr_parser.dart';
 
 void main() {
   group('parseNumber', () {

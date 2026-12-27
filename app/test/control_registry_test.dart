@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vg_svthm/core/router/app_router.dart';
-import 'package:vg_svthm/features/voice/core/control_registry.dart';
-import 'package:vg_svthm/features/voice/data/voice_actions.dart';
-import 'package:vg_svthm/features/voice/domain/voice_models.dart';
+import 'package:viegrand/core/router/app_router.dart';
+import 'package:viegrand/features/voice/core/control_registry.dart';
+import 'package:viegrand/features/voice/data/voice_actions.dart';
+import 'package:viegrand/features/voice/domain/voice_models.dart';
 
 void main() {
   group('ControlRegistry', () {

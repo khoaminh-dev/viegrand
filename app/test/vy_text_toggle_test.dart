@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vg_svthm/features/voice/core/vy_settings.dart';
+import 'package:viegrand/features/voice/core/vy_settings.dart';
 
 void main() {
   test('ô gõ chữ cho Vy: mặc định TẮT, bật được và nhớ lại', () async {

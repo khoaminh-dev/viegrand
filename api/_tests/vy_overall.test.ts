@@ -5,7 +5,7 @@ import { parseReminder, spokenTime, vnParts } from '../_lib/voice/daily.ts';
 import { familyQuery } from '../_lib/voice/family.ts';
 import { bpHistoryQuery, screenIntent, skipDoseQuery } from '../_lib/voice/nav.ts';
 
-// Kế hoạch Vy tổng thể (docs/KE_HOACH_VY_TONG_THE.md) đợt 1–7. Bằng chữ, miễn phí, không LLM.
+// Kế hoạch Vy tổng thể (docs/thiet_ke/KE_HOACH_VY_TONG_THE.md) đợt 1–7. Bằng chữ, miễn phí, không LLM.
 
 // 24/11/2026 09:05 giờ Việt Nam = 02:05 UTC (thứ ba)
 const NOW = new Date('2026-11-24T02:05:00Z');

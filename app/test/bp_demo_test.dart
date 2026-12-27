@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/bp/domain/bp_models.dart';
-import 'package:vg_svthm/features/bp/domain/bp_repository.dart';
-import 'package:vg_svthm/features/bp/presentation/providers/bp_demo.dart';
-import 'package:vg_svthm/features/bp/presentation/providers/bp_providers.dart';
-import 'package:vg_svthm/features/bp/presentation/providers/measure_controller.dart';
-import 'package:vg_svthm/features/health/data/advice_speaker.dart';
-import 'package:vg_svthm/features/health/presentation/providers/health_providers.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/bp/domain/bp_models.dart';
+import 'package:viegrand/features/bp/domain/bp_repository.dart';
+import 'package:viegrand/features/bp/presentation/providers/bp_demo.dart';
+import 'package:viegrand/features/bp/presentation/providers/bp_providers.dart';
+import 'package:viegrand/features/bp/presentation/providers/measure_controller.dart';
+import 'package:viegrand/features/health/data/advice_speaker.dart';
+import 'package:viegrand/features/health/presentation/providers/health_providers.dart';
 
 import 'measure_charts_test.dart' show FakeRunner, FakeSpeaker;
 

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/voice/domain/voice_models.dart';
+import 'package:viegrand/features/voice/domain/voice_models.dart';
 
 void main() {
   test('parse quyết định xác nhận gửi tin', () {

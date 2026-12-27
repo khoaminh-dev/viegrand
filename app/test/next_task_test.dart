@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/home/domain/next_task.dart';
+import 'package:viegrand/features/home/domain/next_task.dart';
 
 import 'meds_test.dart' show dose;
 

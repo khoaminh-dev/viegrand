@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/core/theme/app_theme.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/push/push_service.dart';
-import 'package:vg_svthm/features/safety/presentation/demo_alert_optin.dart';
-import 'package:vg_svthm/features/safety/presentation/demo_alert_screen.dart';
-import 'package:vg_svthm/features/safety/presentation/sos_widgets.dart';
+import 'package:viegrand/core/theme/app_theme.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/push/push_service.dart';
+import 'package:viegrand/features/safety/presentation/demo_alert_optin.dart';
+import 'package:viegrand/features/safety/presentation/demo_alert_screen.dart';
+import 'package:viegrand/features/safety/presentation/sos_widgets.dart';
 
 DemoAlert alert({bool acked = false, bool byMe = false, String kind = 'fall'}) => DemoAlert(
   id: 'a1',

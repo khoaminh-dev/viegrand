@@ -8,6 +8,7 @@
 key.properties
 google-services.json
 GoogleService-Info.plist
+client_secret_*.json
 
 # Flutter / Dart
 .dart_tool/
@@ -35,3 +36,6 @@ app/env.json
 
 scripts/nlu_compare/result-*.json
 supabase/.temp/
+
+# Tài liệu nội bộ và dữ liệu nặng, không đưa lên repo công khai
+/noi_bo/

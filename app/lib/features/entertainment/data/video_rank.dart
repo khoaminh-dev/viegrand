@@ -2,7 +2,7 @@ import '../../voice/live/live_hybrid.dart' show foldVi;
 import 'media_curation.dart';
 import 'youtube_service.dart';
 
-/// Chọn video thông minh hơn "lấy kết quả đầu của YouTube" (kế hoạch docs/KE_HOACH_VY_GIAI_TRI.md mục 5.2):
+/// Chọn video thông minh hơn "lấy kết quả đầu của YouTube" (kế hoạch docs/thiet_ke/KE_HOACH_VY_GIAI_TRI.md mục 5.2):
 /// bỏ Shorts, video quá ngắn/quá dài so với điều người dùng muốn, bản karaoke/cover/remix khi không xin,
 /// loại trùng, rồi xếp theo độ khớp tiêu đề. Chạy trên máy nên dùng được cho cả đường máy chủ lẫn đường dự phòng.
 

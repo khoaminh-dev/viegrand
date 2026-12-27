@@ -12,7 +12,7 @@ Package Android: `com.viegrand.vg_svthm`.
    - **Web application**: lấy **Client ID** và **Client secret** (dùng cho Supabase và biến `GOOGLE_WEB_CLIENT_ID`).
      Authorized redirect URI: `https://jsntzeyrnhwiflydcmfd.supabase.co/auth/v1/callback`
    - **Android**: Package name `com.viegrand.vg_svthm`, SHA-1 của máy bạn (lệnh bên dưới).
-   - **iOS** (nếu làm iOS): Bundle ID `com.viegrand.vgSvthm`, lấy **Client ID** (biến `GOOGLE_IOS_CLIENT_ID`).
+   - **iOS** (nếu làm iOS): Bundle ID `com.viegrand.app`, lấy **Client ID** (biến `GOOGLE_IOS_CLIENT_ID`).
 
 Lấy SHA-1 debug trên Windows:
 

@@ -4,15 +4,15 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/features/auth/domain/auth_repository.dart';
-import 'package:vg_svthm/features/auth/domain/auth_user.dart';
-import 'package:vg_svthm/features/auth/presentation/providers/auth_providers.dart';
-import 'package:vg_svthm/features/chat/domain/chat_repository.dart';
-import 'package:vg_svthm/features/chat/domain/message.dart';
-import 'package:vg_svthm/features/chat/domain/room.dart';
-import 'package:vg_svthm/features/chat/presentation/providers/chat_providers.dart';
-import 'package:vg_svthm/features/chat/presentation/screens/chat_screen.dart';
-import 'package:vg_svthm/shared/models/profile.dart';
+import 'package:viegrand/features/auth/domain/auth_repository.dart';
+import 'package:viegrand/features/auth/domain/auth_user.dart';
+import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
+import 'package:viegrand/features/chat/domain/chat_repository.dart';
+import 'package:viegrand/features/chat/domain/message.dart';
+import 'package:viegrand/features/chat/domain/room.dart';
+import 'package:viegrand/features/chat/presentation/providers/chat_providers.dart';
+import 'package:viegrand/features/chat/presentation/screens/chat_screen.dart';
+import 'package:viegrand/shared/models/profile.dart';
 
 class _FakeAuth implements AuthRepository {
   @override

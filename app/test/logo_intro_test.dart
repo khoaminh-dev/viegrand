@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vg_svthm/shared/widgets/brand_paths.dart';
-import 'package:vg_svthm/shared/widgets/logo_intro.dart';
+import 'package:viegrand/shared/widgets/brand_paths.dart';
+import 'package:viegrand/shared/widgets/logo_intro.dart';
 
 Widget app({bool enabled = true, bool reduce = false}) => MaterialApp(
   home: MediaQuery(

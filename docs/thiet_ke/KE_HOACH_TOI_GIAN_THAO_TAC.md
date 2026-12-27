@@ -7,7 +7,7 @@ Cơ sở: đọc mã nhánh `feat/bp-aha-protocol` (cắt từ `ui-modern`). S�
 
 **Mục tiêu:** người cao tuổi làm mọi việc thường ngày với ít chạm nhất, bằng giọng hoặc bằng tay, mà app vẫn đẹp.
 
-**Quy tắc cứng** (thêm vào mục 0 của [APP_MAP.md](APP_MAP.md) khi chốt):
+**Quy tắc cứng** (thêm vào mục 0 của [APP_MAP.md](../APP_MAP.md) khi chốt):
 
 1. Việc dùng hằng ngày: tối đa **2 chạm** từ Trang chủ.
 2. Việc nào quá 2 chạm phải có đường **1 câu nói**; đường giọng nói có tối đa **1 bước xác nhận**.
@@ -30,30 +30,30 @@ Cơ sở: đọc mã nhánh `feat/bp-aha-protocol` (cắt từ `ui-modern`). S�
 ## 2. Hiện trạng: các bất cập chính
 
 ### 2.1 Trang chủ và Vy
-- Ô "Huyết áp gần nhất" luôn hiện dưới quả cầu Vy ([elder_home_screen.dart](../app/lib/features/home/presentation/elder_home_screen.dart), `_MiniBp`). Không có thời điểm đo; số cũ trông như mới.
+- Ô "Huyết áp gần nhất" luôn hiện dưới quả cầu Vy ([elder_home_screen.dart](../../app/lib/features/home/presentation/elder_home_screen.dart), `_MiniBp`). Không có thời điểm đo; số cũ trông như mới.
 - Số đo chưa đủ chuẩn (vừa ngủ dậy, `protocol_ok=false`) vẫn gắn nhãn màu "Cao" → trái với chuẩn AHA vừa làm, gây lo.
 - Hai ô thông tin cố định chiếm chỗ của "việc cần làm tiếp theo".
-- Trên Trang chủ, thanh Vy nằm ở đầu màn và che lời chào, thẻ "Đến giờ uống thuốc" ([vy_panel.dart](../app/lib/features/voice/presentation/vy_panel.dart), `VyPanelHost`).
+- Trên Trang chủ, thanh Vy nằm ở đầu màn và che lời chào, thẻ "Đến giờ uống thuốc" ([vy_panel.dart](../../app/lib/features/voice/presentation/vy_panel.dart), `VyPanelHost`).
 - Panel Vy nhiều nút trùng chức năng: mic, "Bấm để nói", hàng nói/kết thúc, X.
 - Đang nối Live: nút "dùng Vy thường" chỉ hiện sau 6 giây.
 - Lưới lối tắt có "Cộng đồng", là tính năng chỉ dùng cho đợt thử nghiệm (APP_MAP mục `community`).
 - Trên Trang chủ không có nút gọi người thân; chỉ gọi được qua Vy.
 
-### 2.2 Đo huyết áp ([measure_screen.dart](../app/lib/features/bp/presentation/screens/measure_screen.dart), [measure_controller.dart](../app/lib/features/bp/presentation/providers/measure_controller.dart))
+### 2.2 Đo huyết áp ([measure_screen.dart](../../app/lib/features/bp/presentation/screens/measure_screen.dart), [measure_controller.dart](../../app/lib/features/bp/presentation/providers/measure_controller.dart))
 Luồng: chuẩn bị → nghỉ 5 phút → chụp → (xác nhận số lạ) → (hỏi nhịp tim không đều) → (chờ 1 phút, chụp lần 2) → (hỏi triệu chứng nếu quá 180/120) → thẻ việc cần làm.
 - 5 đến 7 chạm và 2 đến 3 câu hỏi, trong đó nhiều câu app có thể mặc định.
 - Vy mở màn rồi dừng; người dùng tự bấm nút chụp (APP_MAP: "Tự bấm chụp: chưa").
 - Màn này không có `VyControlScope`.
 
 ### 2.3 Thuốc
-- Thêm đơn: Thuốc → thêm → Chụp ảnh → màn trập → "Kiểm tra và chỉnh" → form khoảng 7 ô nhập, 15 nút ([med_scan_screen.dart](../app/lib/features/meds/presentation/med_scan_screen.dart), [med_plan_edit_screen.dart](../app/lib/features/meds/presentation/med_plan_edit_screen.dart)).
+- Thêm đơn: Thuốc → thêm → Chụp ảnh → màn trập → "Kiểm tra và chỉnh" → form khoảng 7 ô nhập, 15 nút ([med_scan_screen.dart](../../app/lib/features/meds/presentation/med_scan_screen.dart), [med_plan_edit_screen.dart](../../app/lib/features/meds/presentation/med_plan_edit_screen.dart)).
 - Cữ thuốc trễ phải vào Sức khoẻ → tab Thuốc; Trang chủ chỉ có nút "Đã uống" cho cữ đang đến giờ.
 
 ### 2.4 Chat
 - Chat mới: sheet → chọn loại → gõ @username (4 bước trở lên), trong khi người dùng thường chỉ nhắn người thân đã liên kết.
 
 ### 2.5 Hồ sơ và cài đặt
-- Danh sách khoảng 17 dòng; 7 công tắc về Vy và nhắc nằm cạnh nhau ([profile_screen.dart](../app/lib/features/profile/presentation/profile_screen.dart)).
+- Danh sách khoảng 17 dòng; 7 công tắc về Vy và nhắc nằm cạnh nhau ([profile_screen.dart](../../app/lib/features/profile/presentation/profile_screen.dart)).
 
 ### 2.6 Đăng ký lần đầu
 - Đăng ký (3 ô) → chọn vai trò → hoàn tất hồ sơ → thiết lập sức khoẻ (năm sinh, giới tính, chiều cao/cân nặng): khoảng 5 màn trước khi dùng được.
@@ -68,7 +68,7 @@ Luồng: chuẩn bị → nghỉ 5 phút → chụp → (xác nhận số lạ) 
 ### 3.1 Trang chủ người lớn tuổi
 Từ trên xuống: lời chào + avatar → **thẻ "Việc kế tiếp"** → quả cầu Vy lớn → hàng 3 nút lớn → SOS.
 
-- **Thẻ "Việc kế tiếp"** tự chọn một việc, ưu tiên: (1) thuốc đến giờ ("Đã uống"), (2) đến giờ đo huyết áp mà chưa đo ("Đo bây giờ"), (3) tin nhắn mới ("Nghe"), (4) cữ thuốc kế tiếp, (5) không có việc: gợi ý một câu nói. Dùng lại logic chọn nhắc có sẵn ở [vy_reminders.dart](../app/lib/features/voice/core/vy_reminders.dart) (`decideReminder`), để thẻ trên Trang chủ và nhắc của Vy luôn cùng một nguồn.
+- **Thẻ "Việc kế tiếp"** tự chọn một việc, ưu tiên: (1) thuốc đến giờ ("Đã uống"), (2) đến giờ đo huyết áp mà chưa đo ("Đo bây giờ"), (3) tin nhắn mới ("Nghe"), (4) cữ thuốc kế tiếp, (5) không có việc: gợi ý một câu nói. Dùng lại logic chọn nhắc có sẵn ở [vy_reminders.dart](../../app/lib/features/voice/core/vy_reminders.dart) (`decideReminder`), để thẻ trên Trang chủ và nhắc của Vy luôn cùng một nguồn.
 - **Số huyết áp gần nhất** chuyển sang tab Sức khoẻ. Nếu vẫn muốn hiện ở Trang chủ: luôn ghi thời điểm ("hôm qua 7:05") và **không tô nhãn mức** khi số đó `protocol_ok=false`.
 - **3 nút lớn:** Đo huyết áp · Gọi / Nhắn con · Thuốc. "Gọi / Nhắn con" mở thẳng người liên hệ chính (người thân đã liên kết đầu tiên), gọi 1 chạm.
 - Bỏ "Cộng đồng" và "Giải trí" khỏi lưới Trang chủ người lớn tuổi (Giải trí vẫn mở bằng "mở nhạc cho tôi"). **Cần chốt, xem mục 6.**

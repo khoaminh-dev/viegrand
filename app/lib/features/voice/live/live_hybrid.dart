@@ -2,7 +2,7 @@ import 'dart:math';
 
 /// Phần thuần (không phụ thuộc Flutter/plugin, kiểm thử được) của Vy Live kiểu lai:
 /// GPT-Live lo giọng nói, Vy cũ (`/api/voice/turn` đường chữ) lo chọn hàm.
-/// Xem docs/PREMIUM_LIVE_DESIGN.md mục 7.
+/// Xem docs/thiet_ke/PREMIUM_LIVE_DESIGN.md mục 7.
 
 const _groups = {
   'a': 'àáạảãâầấậẩẫăằắặẳẵ',

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:viegrand/core/theme/app_theme.dart';
 import 'package:viegrand/features/auth/domain/auth_user.dart';
 import 'package:viegrand/features/auth/presentation/providers/auth_providers.dart';
@@ -39,6 +40,9 @@ void bigScreen(WidgetTester t) {
 }
 
 void main() {
+  // Trang chủ ưu tiên thẻ đo huyết áp khi đang trong khung giờ nhắc, nên tắt nhắc để bài không phụ thuộc giờ chạy.
+  setUp(() => SharedPreferences.setMockInitialValues({'bp_rem_enabled': false}));
+
   testWidgets('trang chủ người cao tuổi: Vy, thẻ việc kế tiếp, 3 nút lớn, SOS, không số huyết áp cố định', (t) async {
     bigScreen(t);
     await t.pumpWidget(hostElder(FakeMeds()));

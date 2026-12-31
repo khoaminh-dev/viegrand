@@ -1,0 +1,253 @@
+{
+  "now": "2026-12-30T09:00:00+07:00",
+  "cases": [
+    {
+      "id": "vi_goi_ca_viec",
+      "lang": "vi",
+      "text": "gọi video cho Lan",
+      "model": { "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "call"], "reserved": [], "slots": { "name": "Lan", "mode": "video" }, "at": null },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "call"], "reserved": [], "slots": { "name": "Lan", "mode": "video" }, "at": null }
+    },
+    {
+      "id": "vi_tu_bam_goi",
+      "lang": "vi",
+      "text": "Tìm con Lan giúp tôi, để tôi tự gọi",
+      "model": { "kind": "task", "skill": "video_call", "delegated": ["search", "open_contacts", "focus_search", "select", "call"], "reserved": ["call"], "slots": { "name": "Lan", "contact_id": "c1" }, "at": null },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select"], "reserved": ["call"], "slots": { "name": "Lan" }, "at": null }
+    },
+    {
+      "id": "vi_tu_tim",
+      "lang": "vi",
+      "text": "Mở danh bạ, để tôi tự tìm Lan",
+      "model": { "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "launch_app"], "reserved": ["search", "select", "call"], "slots": { "name": "Lan" }, "phone": "0900" },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts"], "reserved": ["search", "select", "call"], "slots": { "name": "Lan" }, "at": null }
+    },
+    {
+      "id": "vi_nhan_tin",
+      "lang": "vi",
+      "text": "Nhắn cho Lan là tối nay mẹ về muộn",
+      "model": { "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "Lan", "content": "Tối nay mẹ về muộn.", "attachment": "a.pdf" } },
+      "expect": { "v": 1, "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "Lan", "content": "Tối nay mẹ về muộn." }, "at": null }
+    },
+    {
+      "id": "vi_model_tu_viet_noi_dung",
+      "lang": "vi",
+      "text": "Nhắn hỏi thăm Lan giúp tôi",
+      "model": { "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "Lan", "content": "Con khỏe không? Mẹ nhớ con lắm." } },
+      "expect": { "v": 1, "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "Lan" }, "at": null }
+    },
+    {
+      "id": "vi_model_bia_ten",
+      "lang": "vi",
+      "text": "Gọi video cho con gái",
+      "model": { "kind": "task", "skill": "video_call", "delegated": ["open_contacts"], "reserved": [], "slots": { "name": "Hương" } },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts"], "reserved": [], "slots": {}, "at": null }
+    },
+    {
+      "id": "vi_hen_gio",
+      "lang": "vi",
+      "text": "8 giờ tối nhắn cho Lan là mẹ ngủ sớm nhé",
+      "model": { "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "Lan", "content": "mẹ ngủ sớm nhé" }, "at": "2026-12-30T20:00:00" },
+      "expect": { "v": 1, "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "Lan", "content": "mẹ ngủ sớm nhé" }, "at": "2026-12-30T20:00:00+07:00" }
+    },
+    {
+      "id": "vi_doi_lich",
+      "lang": "vi",
+      "text": "Chuyển riêng hôm nay giờ uống thuốc sang 8 giờ tối",
+      "model": { "kind": "task", "skill": "move_once", "delegated": ["find", "move"], "reserved": [], "slots": { "title": "uống thuốc", "date": "2026-12-30", "new_time": "20:00", "event_id": "ev1" }, "at": null },
+      "expect": { "v": 1, "kind": "task", "skill": "move_once", "delegated": ["find", "move"], "reserved": [], "slots": { "title": "uống thuốc", "date": "2026-12-30", "new_time": "20:00" }, "at": null }
+    },
+    {
+      "id": "vi_phieu_kham",
+      "lang": "vi",
+      "text": "Tìm phiếu khám của tôi rồi ghi vào lịch",
+      "model": { "kind": "task", "skill": "document_to_calendar", "delegated": ["find", "open", "read", "save"], "reserved": [], "slots": { "query": "phiếu khám", "file_id": "f2" } },
+      "expect": { "v": 1, "kind": "task", "skill": "document_to_calendar", "delegated": ["find", "open", "read", "save"], "reserved": [], "slots": { "query": "phiếu khám" }, "at": null }
+    },
+    {
+      "id": "vi_tro_chuyen",
+      "lang": "vi",
+      "text": "Hôm nay tôi buồn quá",
+      "model": { "kind": "chat", "say": "Vy nghe đây, có chuyện gì làm bác buồn vậy ạ?", "skill": "video_call" },
+      "expect": { "v": 1, "kind": "chat", "say": "Vy nghe đây, có chuyện gì làm bác buồn vậy ạ?" }
+    },
+    {
+      "id": "vi_tra_tien",
+      "lang": "vi",
+      "text": "Chuyển tiền điện giúp tôi",
+      "model": { "kind": "task", "skill": "pay_bill", "delegated": ["pay"], "slots": { "amount": "500000" } },
+      "expect": { "v": 1, "kind": "unsupported", "say": "Việc này Vy chưa làm được." }
+    },
+    {
+      "id": "en_call",
+      "lang": "en",
+      "text": "Video call Mary for me",
+      "model": { "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "call"], "reserved": [], "slots": { "name": "mary", "mode": "video" }, "at": "null" },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "call"], "reserved": [], "slots": { "name": "mary", "mode": "video" }, "at": null }
+    },
+    {
+      "id": "en_teach_me",
+      "lang": "en",
+      "text": "Show me how to video call Mary, I want to do it myself",
+      "model": { "kind": "task", "skill": "video_call", "delegated": [], "reserved": ["open_contacts", "focus_search", "search", "select", "call"], "slots": { "name": "Mary", "mode": "video" }, "help": 2 },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": [], "reserved": ["open_contacts", "focus_search", "search", "select", "call"], "slots": { "name": "Mary", "mode": "video" }, "at": null, "help": 2 }
+    },
+    {
+      "id": "vi_chi_cach",
+      "lang": "vi",
+      "text": "Chỉ tôi cách gọi video cho Lan",
+      "model": { "kind": "task", "skill": "video_call", "delegated": [], "reserved": [], "slots": { "name": "Lan", "mode": "video" }, "help": 2 },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": [], "reserved": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "slots": { "name": "Lan", "mode": "video" }, "at": null, "help": 2 }
+    },
+    {
+      "id": "zh_hint",
+      "lang": "zh-Hant",
+      "text": "幫我開通訊錄，之後提我點做，我自己打俾阿明",
+      "model": { "kind": "task", "skill": "video_call", "delegated": ["open_contacts"], "reserved": ["focus_search", "search", "select", "call"], "slots": { "name": "阿明" }, "help": 1 },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts"], "reserved": ["focus_search", "search", "select", "call"], "slots": { "name": "阿明" }, "at": null, "help": 1 }
+    },
+    {
+      "id": "vi_chen_tu_bam",
+      "lang": "vi",
+      "text": "Để tôi tự bấm gọi",
+      "context": { "open_skill": "video_call" },
+      "model": { "kind": "task", "skill": "video_call", "delegated": [], "reserved": ["call"], "slots": {} },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": [], "reserved": ["call"], "slots": {}, "at": null }
+    },
+    {
+      "id": "vi_chen_doi_nguoi",
+      "lang": "vi",
+      "text": "Không, gọi Mai",
+      "context": { "open_skill": "video_call" },
+      "model": { "kind": "task", "skill": "video_call", "delegated": [], "reserved": [], "slots": { "name": "Mai" } },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": [], "reserved": [], "slots": { "name": "Mai" }, "at": null }
+    },
+    {
+      "id": "en_message",
+      "lang": "en",
+      "text": "Tell Tom that I will be there at five",
+      "model": { "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "Tom", "content": "I will be there at five" } },
+      "expect": { "v": 1, "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "Tom", "content": "I will be there at five" }, "at": null }
+    },
+    {
+      "id": "en_bad_time",
+      "lang": "en",
+      "text": "Call Tom tonight",
+      "model": { "kind": "task", "skill": "video_call", "delegated": ["call"], "slots": { "name": "Tom" }, "at": "tonight" },
+      "expect": { "v": 1, "kind": "unsupported", "say": "I didn't get the time. Could you say it again?" }
+    },
+    {
+      "id": "en_lights",
+      "lang": "en",
+      "text": "Turn on the kitchen light",
+      "model": { "kind": "unsupported" },
+      "expect": { "v": 1, "kind": "unsupported", "say": "I can't do that yet." }
+    },
+    {
+      "id": "zh_call",
+      "lang": "zh-Hant",
+      "text": "幫我打俾阿明，視像通話",
+      "model": { "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "call"], "reserved": [], "slots": { "name": "阿明", "mode": "video" } },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "call"], "reserved": [], "slots": { "name": "阿明", "mode": "video" }, "at": null }
+    },
+    {
+      "id": "zh_self_press",
+      "lang": "zh-Hant",
+      "text": "幫我搵阿明，我自己撳通話",
+      "model": { "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select"], "reserved": ["call"], "slots": { "name": "阿明" } },
+      "expect": { "v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select"], "reserved": ["call"], "slots": { "name": "阿明" }, "at": null }
+    },
+    {
+      "id": "zh_message",
+      "lang": "zh-Hant",
+      "text": "話俾阿明知，我到咗喇",
+      "model": { "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "阿明", "content": "我到咗喇。" } },
+      "expect": { "v": 1, "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "阿明", "content": "我到咗喇。" }, "at": null }
+    },
+    {
+      "id": "zh_message_rewritten",
+      "lang": "zh-Hant",
+      "text": "話俾阿明知，我到咗喇",
+      "model": { "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "阿明", "content": "我已經到達了。" } },
+      "expect": { "v": 1, "kind": "task", "skill": "send_message", "delegated": ["find", "send"], "reserved": [], "slots": { "name": "阿明" }, "at": null }
+    },
+    {
+      "id": "zh_chat",
+      "lang": "zh-Hant",
+      "text": "今日天氣真好",
+      "model": { "kind": "chat", "say": "" },
+      "expect": { "v": 1, "kind": "chat", "say": "我聽住。" }
+    },
+    {
+      "id": "vi_goi_khong_noi_kieu",
+      "lang": "vi",
+      "text": "gọi cho Lan",
+      "model": {"kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Lan"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Lan"}, "at": null}
+    },
+    {
+      "id": "vi_model_doan_kieu_goi",
+      "lang": "vi",
+      "text": "Gọi cho Lan giúp tôi",
+      "model": {"kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Lan", "mode": "video"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Lan"}, "at": null}
+    },
+    {
+      "id": "vi_goi_dien",
+      "lang": "vi",
+      "text": "Gọi điện cho Lan",
+      "model": {"kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Lan", "mode": "voice"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Lan", "mode": "voice"}, "at": null}
+    },
+    {
+      "id": "vi_thay_mat",
+      "lang": "vi",
+      "text": "Tôi muốn thấy mặt Lan",
+      "model": {"kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Lan", "mode": "video"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Lan", "mode": "video"}, "at": null}
+    },
+    {
+      "id": "vi_chen_goi_thuong",
+      "lang": "vi",
+      "text": "Gọi thường thôi",
+      "context": {"open_skill": "video_call"},
+      "model": {"kind": "task", "skill": "video_call", "delegated": [], "reserved": [], "slots": {"mode": "voice"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": [], "reserved": [], "slots": {"mode": "voice"}, "at": null}
+    },
+    {
+      "id": "en_call_plain",
+      "lang": "en",
+      "text": "Call Mary",
+      "model": {"kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Mary"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Mary"}, "at": null}
+    },
+    {
+      "id": "en_phone",
+      "lang": "en",
+      "text": "Phone Tom for me",
+      "model": {"kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Tom", "mode": "voice"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "Tom", "mode": "voice"}, "at": null}
+    },
+    {
+      "id": "zh_call_plain",
+      "lang": "zh-Hant",
+      "text": "打俾阿明",
+      "model": {"kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "阿明"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "阿明"}, "at": null}
+    },
+    {
+      "id": "zh_voice",
+      "lang": "zh-Hant",
+      "text": "幫我打電話俾阿明",
+      "model": {"kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "阿明", "mode": "voice"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "阿明", "mode": "voice"}, "at": null}
+    },
+    {
+      "id": "zh_see_face",
+      "lang": "zh-Hant",
+      "text": "我想睇到阿明個樣，幫我打俾佢",
+      "model": {"kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "阿明", "mode": "video"}},
+      "expect": {"v": 1, "kind": "task", "skill": "video_call", "delegated": ["open_contacts", "focus_search", "search", "select", "choose_mode", "call"], "reserved": [], "slots": {"name": "阿明", "mode": "video"}, "at": null}
+    }
+  ]
+}

@@ -1,8 +1,14 @@
 import { KeyPool } from './keypool.js';
 
 export class UpstreamError extends Error {
-  constructor(public status: number, public retryAfterMs?: number, message?: string) {
+  // Khai báo trường riêng (không viết tắt trong tham số) để `node --test` đọc thẳng được tệp .ts.
+  status: number;
+  retryAfterMs?: number;
+
+  constructor(status: number, retryAfterMs?: number, message?: string) {
     super(message ?? `Upstream error ${status}`);
+    this.status = status;
+    this.retryAfterMs = retryAfterMs;
   }
 }
 
